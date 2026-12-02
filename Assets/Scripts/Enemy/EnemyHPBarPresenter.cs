@@ -14,11 +14,11 @@ namespace JJN.Enemy
         [SerializeField]
         private IntValue enemyMaxHP;
 
-        private Slider hpBar;
+        private Slider _hpBar;
 
         void UpdateHPBar(int value)
         {
-            hpBar.value = value;
+            _hpBar.value = value;
 
             if (value <= 0)
             {
@@ -32,15 +32,15 @@ namespace JJN.Enemy
 
         public void SetStartHPBar()
         {
-            hpBar.maxValue = enemyMaxHP.InitialValue;
-            hpBar.value = enemy.CurrentHP;
+            _hpBar.maxValue = enemyMaxHP.InitialValue;
+            _hpBar.value = enemy.CurrentHP;
 
             fill.SetActive(enemy.CurrentHP > 0);
         }
 
         private void OnEnable()
         {
-            hpBar = GetComponent<Slider>();
+            _hpBar = GetComponent<Slider>();
             SetStartHPBar();
             enemy.OnHPChanged += UpdateHPBar;
         }

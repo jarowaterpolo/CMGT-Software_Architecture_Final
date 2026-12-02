@@ -56,11 +56,11 @@ namespace JJN.PlayerSystem.Inventory
         {
             yield return null;
             Vector3 startPos = transform.position;
-            //Debug.Log($"position difference = {transform.position.y} > {startPos.y} +{targetDifferendeInY} = {transform.position.y > startPos.y + targetDifferendeInY}");
+            //Debug.Log($"position difference = {_transform.position.y} > {_startPos.y} +{targetDifferendeInY} = {_transform.position.y > _startPos.y + targetDifferendeInY}");
             while (transform.position.y > startPos.y + targetDifferendeInY)
             {
                 yield return null;
-                //Debug.Log($"moving towards {startPos.y + targetDifferendeInY}");
+                //Debug.Log($"moving towards {_startPos.y + targetDifferendeInY}");
                 Vector3 fallPosition = Vector3.MoveTowards(transform.position, transform.position - new Vector3(0, startPos.y + targetDifferendeInY, 0), fallSpeed * Time.deltaTime);
                 transform.position = fallPosition;
             }

@@ -6,18 +6,18 @@ namespace JJN.PlayerSystem.Presenters
 {
     public class XPBarPresenter : MonoBehaviour
     {
-        private Image xpBar;
+        private Image _xpBar;
 
         public void SetXPBarValue(int currentXP, int maxXP)
         {
-            if (xpBar == null)
+            if (_xpBar == null)
             {
-                xpBar = GetComponent<Image>();
-                xpBar.fillAmount = 0f;
+                _xpBar = GetComponent<Image>();
+                _xpBar.fillAmount = 0f;
             }
             else
             {
-                xpBar.fillAmount = (float)currentXP / (float)maxXP;
+                _xpBar.fillAmount = (float)currentXP / (float)maxXP;
             }
         }
 

@@ -1,4 +1,4 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
 using NaughtyAttributes;
 using System;
@@ -8,12 +8,12 @@ using UnityEngine;
 
 public class SearchDungeon : Generator
 {
-    private NewDungeonGenerator dungeonGen;
-    private GraphGenerator graphGen;
+    private NewDungeonGenerator _dungeonGen;
+    private GraphGenerator _graphGen;
 
-    private SearchAlgorithms<Vector3> searchAlgorithm;
+    private SearchAlgorithms<Vector3> _searchAlgorithm;
 
-    private bool Complete;
+    private bool _complete;
 
     [HideInInspector]
     public Graph<Vector3> roomGraph;
@@ -26,30 +26,30 @@ public class SearchDungeon : Generator
 
     void Start()
     {
-        graphGen = GetComponent<GraphGenerator>();
-        dungeonGen = GetComponent<NewDungeonGenerator>();
+        _graphGen = GetComponent<GraphGenerator>();
+        _dungeonGen = GetComponent<NewDungeonGenerator>();
 
-        roomGraph = graphGen.roomGraph;
+        roomGraph = _graphGen.roomGraph;
 
-        searchAlgorithm = new();
+        _searchAlgorithm = new();
 
-        dungeonGen.OnStartGeneration += DungeonGen_OnStartGeneration;
-        graphGen.OnEndGeneration += GraphGen_OnEndGeneration;
+        _dungeonGen.OnStartGeneration += DungeonGen_OnStartGeneration;
+        _graphGen.OnEndGeneration += GraphGen_OnEndGeneration;
     }
     private void GraphGen_OnEndGeneration()
     {
-        if (Complete) return;
+        if (_complete) return;
         StartCoroutine(SearchDungeonGraph());
     }
     private void DungeonGen_OnStartGeneration()
     {
-        Complete = false;
+        _complete = false;
     }
 
     [Button(enabledMode: EButtonEnableMode.Playmode)]
     public IEnumerator SearchDungeonGraph()
     {
-        UnityEngine.Random.InitState(dungeonGen.Seed);
+        UnityEngine.Random.InitState(_dungeonGen.Seed);
 
         DispatchOnStartGenerationEvent();
 
@@ -62,12 +62,12 @@ public class SearchDungeon : Generator
 
     public IEnumerator Search()
     {
-        roomGraph = graphGen.roomGraph;
+        roomGraph = _graphGen.roomGraph;
         var FirstRoom = roomGraph.GetFirstKey();
 
         Action<Vector3> DrawCircleNode = node => DebugExtension.DebugCircle(node /*+ new Vector3(0, 0, 0)*/, colors[5], 1, 3);
 
-        (allRoomsReachable, Adjacents) = searchAlgorithm.BFS_DungeonGeneration(roomGraph, FirstRoom, DrawCircleNode);
+        (allRoomsReachable, Adjacents) = _searchAlgorithm.BFS_DungeonGeneration(roomGraph, FirstRoom, DrawCircleNode);
 
         if (waitingType != WaitingType.Instant) yield return CustomWait(waitingType, splitDelay);
     }

@@ -37,7 +37,7 @@ public class EnemyDieEventData : EventData
 }
 
 /// <summary>
-/// Published by the player when trying to open a item container, it contains the player transform
+/// Published by the player when trying to open a item container, it contains the player _transform
 /// </summary>
 public class OpenItemContainerEventData : EventData
 {
@@ -174,7 +174,7 @@ public class QuestEventData : EventData
 }
 
 /// <summary>
-/// Published by the player when trying to open a item container, it contains the player transform
+/// Published by the player when trying to open a item container, it contains the player _transform
 /// </summary>
 public class PickupItemEventData : EventData
 {

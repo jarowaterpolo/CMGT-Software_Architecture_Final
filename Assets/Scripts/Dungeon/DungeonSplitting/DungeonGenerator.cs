@@ -1,4 +1,4 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
     using NaughtyAttributes;
     using System.Collections;
@@ -14,7 +14,7 @@ namespace JJNDungeonGeneration
         [SerializeField]
         private List<RectInt> DoneRooms = new List<RectInt>();
 
-        private RectInt CurrentRoom;
+        private RectInt _CurrentRoom;
 
         public RectInt minRoomSize;
 
@@ -33,8 +33,8 @@ namespace JJNDungeonGeneration
 
         public Color[] colors = { Color.green, Color.red, Color.cyan };
 
-        private Color StartRoom = Color.green;
-        private Color OutputRoom = Color.red;
+        private Color _StartRoom = Color.green;
+        private Color _OutputRoom = Color.red;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -59,7 +59,7 @@ namespace JJNDungeonGeneration
                 AlgorithmsUtils.DebugRectInt(ToDoRooms[i], colors[1]);
             }
 
-            AlgorithmsUtils.DebugRectInt(CurrentRoom, colors[2]);
+            AlgorithmsUtils.DebugRectInt(_CurrentRoom, colors[2]);
             //foreach (var room in startRoom)
             //{
             //    AlgorithmsUtils.DebugRectInt(room, colors[N % 2]);
@@ -186,7 +186,7 @@ namespace JJNDungeonGeneration
             while (ToDoRooms.Count > 0)
             {
                 RectInt newRoom = ToDoRooms[roomIndex];
-                CurrentRoom = newRoom;
+                _CurrentRoom = newRoom;
 
                 if (newRoom.height < minRoomSize.height)
                 {
@@ -239,7 +239,7 @@ namespace JJNDungeonGeneration
                 yield return new WaitForSeconds(SplitDelay);
             }
 
-            CurrentRoom = new RectInt();
+            _CurrentRoom = new RectInt();
         }
 
         [Button(enabledMode: EButtonEnableMode.Playmode)]
@@ -260,9 +260,9 @@ namespace JJNDungeonGeneration
 
                 ToDoRooms.Remove(ToDoRooms[roomIndex]);
 
-                CurrentRoom = newRoom;
+                _CurrentRoom = newRoom;
 
-                //Debug.Log("INPUT Room = " + currentRoom);
+                //Debug.Log("INPUT Room = " + _currentRoom);
 
                 if (newRoom.width <= minRoomSize.width * 2 && newRoom.height <= minRoomSize.height * 2)
                 {
@@ -286,7 +286,7 @@ namespace JJNDungeonGeneration
                         //Debug.Log("OUTPUT Room = " + newRoom);
                         ToDoRooms.Add(newRoom);
 
-                        newRoom.height = CurrentRoom.height - random;
+                        newRoom.height = _CurrentRoom.height - random;
                         newRoom.y = newRoom.y + random;
 
                         //Debug.Log("OUTPUT Room = " + newRoom);
@@ -301,7 +301,7 @@ namespace JJNDungeonGeneration
                         //Debug.Log("OUTPUT Room = " + newRoom);
                         ToDoRooms.Add(newRoom);
 
-                        newRoom.width = CurrentRoom.width - random;
+                        newRoom.width = _CurrentRoom.width - random;
                         newRoom.x = newRoom.x + random;
 
                         //Debug.Log("OUTPUT Room = " + newRoom);
@@ -314,7 +314,7 @@ namespace JJNDungeonGeneration
                 //yield return new WaitUntil(() => (Input.GetKeyDown(KeyCode.Space)));
                 //yield return null;
 
-                CurrentRoom = new RectInt();
+                _CurrentRoom = new RectInt();
             }
         }
 
@@ -327,9 +327,9 @@ namespace JJNDungeonGeneration
 
             ToDoRooms.Remove(ToDoRooms[roomIndex]);
 
-            CurrentRoom = newRoom;
+            _CurrentRoom = newRoom;
 
-            //Debug.Log("INPUT Room = " + currentRoom);
+            //Debug.Log("INPUT Room = " + _currentRoom);
 
             if (newRoom.width <= minRoomSize.width * 2 && newRoom.height <= minRoomSize.height * 2)
             {
@@ -353,7 +353,7 @@ namespace JJNDungeonGeneration
                     //Debug.Log("OUTPUT Room = " + newRoom);
                     ToDoRooms.Add(newRoom);
 
-                    newRoom.height = CurrentRoom.height - random;
+                    newRoom.height = _CurrentRoom.height - random;
                     newRoom.y = newRoom.y + random;
 
                     //Debug.Log("OUTPUT Room = " + newRoom);
@@ -368,7 +368,7 @@ namespace JJNDungeonGeneration
                     //Debug.Log("OUTPUT Room = " + newRoom);
                     ToDoRooms.Add(newRoom);
 
-                    newRoom.width = CurrentRoom.width - random;
+                    newRoom.width = _CurrentRoom.width - random;
                     newRoom.x = newRoom.x + random;
 
                     //Debug.Log("OUTPUT Room = " + newRoom);
@@ -381,7 +381,7 @@ namespace JJNDungeonGeneration
             //yield return new WaitUntil(() => (Input.GetKeyDown(KeyCode.Space)));
             //yield return null;
 
-            CurrentRoom = new RectInt();
+            _CurrentRoom = new RectInt();
         }
 
         [Button(enabledMode: EButtonEnableMode.Playmode)]

@@ -10,7 +10,7 @@ namespace JJN.PathFinding
 
         public Graph<Vector3> Graph;
 
-        private Vector3 offset = new(0,1,0);
+        private Vector3 _offset = new(0,1,0);
 
         public void SetGraph(Graph<Vector3> graph)
         {
@@ -31,11 +31,11 @@ namespace JJN.PathFinding
 
             while (currentNode != start)
             {
-                path.Add(currentNode + offset);
+                path.Add(currentNode + _offset);
                 currentNode = parentMap[currentNode];
             }
 
-            path.Add(start + offset);
+            path.Add(start + _offset);
             path.Reverse();
             return path;
         }

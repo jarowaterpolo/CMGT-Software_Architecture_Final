@@ -4,23 +4,23 @@ using UnityEngine.Audio;
 using UnityEngine.Events;
 using UnityEngine.Tilemaps;
 
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
     public class EventAfterDungeonGeneration : Generator
     {
-        private NewDungeonGenerator dungeonGen;
-        private GateGeneration gateGen;
+        private NewDungeonGenerator _dungeonGen;
+        private GateGeneration _gateGen;
 
         public UnityEvent TurnOn;
         public UnityEvent TurnOff;
 
         private void Start()
         {
-            dungeonGen = GetComponent<NewDungeonGenerator>();
-            gateGen = GetComponent<GateGeneration>();
+            _dungeonGen = GetComponent<NewDungeonGenerator>();
+            _gateGen = GetComponent<GateGeneration>();
 
-            dungeonGen.OnStartGeneration += dungeonGen_OnStartGeneration;
-            gateGen.OnEndGeneration += GateGeneration_OnEndGeneration;
+            _dungeonGen.OnStartGeneration += dungeonGen_OnStartGeneration;
+            _gateGen.OnEndGeneration += GateGeneration_OnEndGeneration;
         }
 
         private void dungeonGen_OnStartGeneration()

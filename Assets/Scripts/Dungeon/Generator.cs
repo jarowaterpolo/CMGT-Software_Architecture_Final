@@ -1,4 +1,4 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
     using NaughtyAttributes;
     using System;

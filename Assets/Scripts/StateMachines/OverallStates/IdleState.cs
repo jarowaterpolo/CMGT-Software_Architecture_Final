@@ -4,7 +4,7 @@ namespace JJN.FSM
 {
     public class IdleState : State
     {
-        private float startTime;
+        private float _startTime;
         public IdleState(Blackboard pBlackboard)
         {
             blackboard = pBlackboard;
@@ -12,11 +12,11 @@ namespace JJN.FSM
         public override void Enter()
         {
             base.Enter();
-            startTime = Time.time;
+            _startTime = Time.time;
         }
         public bool IdleTimeReached()
         {
-            return Time.time > startTime + blackboard.waitingTime;
+            return Time.time > _startTime + blackboard.waitingTime;
         }
     }
 }

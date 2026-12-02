@@ -10,7 +10,7 @@ namespace JJN.ItemSystem
         [SerializeField]
         private ItemData itemData;
 
-        private bool inPickupRange = false;
+        private bool _inPickupRange = false;
 
         private void OnEnable()
         {
@@ -26,7 +26,7 @@ namespace JJN.ItemSystem
         {
             //OpenItemContainerEventData openItemContainerEventData = (OpenItemContainerEventData)eventData;
 
-            if (inPickupRange)
+            if (_inPickupRange)
             {
                 Item item = itemData.CreateItem();
                 onPickupItem?.Invoke(item);
@@ -38,7 +38,7 @@ namespace JJN.ItemSystem
         {
             if (collision.gameObject.CompareTag("Player"))
             {
-                inPickupRange = true;
+                _inPickupRange = true;
             }
         }
 
@@ -46,7 +46,7 @@ namespace JJN.ItemSystem
         {
             if (collision.gameObject.CompareTag("Player"))
             {
-                inPickupRange = false;
+                _inPickupRange = false;
             }
         }
     }

@@ -25,18 +25,18 @@ namespace JJN.Enemy
         private EquipmentPresenter equipmentPresenter;
         public EnemyData enemyData;
 
-        private int currentEnemyHP;
+        private int _currentEnemyHP;
 
         public event Action<int> OnHPChanged;
         public int CurrentHP
         {
-            get => currentEnemyHP;
+            get => _currentEnemyHP;
             private set
             {
-                if (currentEnemyHP != value)
+                if (_currentEnemyHP != value)
                 {
-                    currentEnemyHP = value;
-                    OnHPChanged?.Invoke(currentEnemyHP);
+                    _currentEnemyHP = value;
+                    OnHPChanged?.Invoke(_currentEnemyHP);
                 }
             }
         }
@@ -112,14 +112,14 @@ namespace JJN.Enemy
             if (enemyData.isABoss)
             {
                 bossEnemyFSM.Step();
-                blackboard.hp = currentEnemyHP;
+                blackboard.hp = _currentEnemyHP;
             }
             else
             {
                 fsm.Step();
             }
 
-            if (currentEnemyHP <= 0)
+            if (_currentEnemyHP <= 0)
             {
                 EventBus<EnemyDieEventData>.Publish(new EnemyDieEventData(this, gameObject));
                 Destroy(gameObject);
@@ -138,7 +138,7 @@ namespace JJN.Enemy
                     (damageDealt, didCrit) = Calculator.CalculateDamage(attackEventData.weaponData.Attack, attackEventData.weaponData.CritChance, attackEventData.weaponData.CritDamageMult, 0, false);
                     CurrentHP -= damageDealt;
 
-                    blackboard.hp = currentEnemyHP;
+                    blackboard.hp = _currentEnemyHP;
 
                     _materialPropertyBlock.SetColor("_BaseColor", new Color(.5f, 0f, 0f, 1f));
                     _renderer.SetPropertyBlock(_materialPropertyBlock);

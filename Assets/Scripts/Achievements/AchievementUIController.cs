@@ -28,7 +28,7 @@ namespace JJN.Achievements
         private Color _name_col;
         private Color _description_col;
         private Color _icon_col;
-        private float time = 0.0f;
+        private float _time = 0.0f;
         private void Start()
         {
             _id_col = idText.color;
@@ -70,16 +70,16 @@ namespace JJN.Achievements
         }
         public IEnumerator FadeUIIn()
         {
-            time = 0;
+            _time = 0;
             _background.a = 0;
             _id_col.a = 0;
             _name_col.a = 0;
             _description_col.a = 0;
             _icon_col.a = 0;
 
-            while (time < fadeDuration)
+            while (_time < fadeDuration)
             {
-                var alpha = time / fadeDuration;
+                var alpha = _time / fadeDuration;
 
                 _background.a = alpha;
                 background.color = _background;
@@ -96,7 +96,7 @@ namespace JJN.Achievements
                 _icon_col.a = alpha;
                 icon.color = _icon_col;
 
-                time += Time.deltaTime;
+                _time += Time.deltaTime;
                 yield return null;
             }
 
@@ -116,12 +116,12 @@ namespace JJN.Achievements
         }
         public IEnumerator FadeUIOut()
         {
-            time = 0;
+            _time = 0;
             yield return new WaitForSeconds(stayDuration);
 
-            while (time < fadeDuration)
+            while (_time < fadeDuration)
             {
-                var alpha = 1 - time / fadeDuration;
+                var alpha = 1 - _time / fadeDuration;
                 
                 _background.a = alpha;
                 background.color = _background;
@@ -138,7 +138,7 @@ namespace JJN.Achievements
                 _icon_col.a = alpha;
                 icon.color = _icon_col;
 
-                time += Time.deltaTime;
+                _time += Time.deltaTime;
                 yield return null;
             }
 

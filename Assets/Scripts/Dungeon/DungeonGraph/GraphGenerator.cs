@@ -1,4 +1,4 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
 using NaughtyAttributes;
 using System.Collections;
@@ -7,27 +7,27 @@ using UnityEngine;
 
     public class GraphGenerator : Generator
     {
-        private List<RectInt> doneRooms = new();
-        private List<RectInt> Doors = new();
+        private List<RectInt> _doneRooms = new();
+        private List<RectInt> _doors = new();
 
         [HideInInspector]
         public Graph<Vector3> roomGraph;
         [HideInInspector]
         public Graph<Vector3> doorGraph;
 
-        private NewDungeonGenerator dungeonGen;
+        private NewDungeonGenerator _dungeonGen;
 
         void Start()
         {
-            dungeonGen = GetComponent<NewDungeonGenerator>();
-            doneRooms = dungeonGen.doneRooms;
-            Doors = dungeonGen.doors;
+            _dungeonGen = GetComponent<NewDungeonGenerator>();
+            _doneRooms = _dungeonGen.doneRooms;
+            _doors = _dungeonGen.doors;
 
             roomGraph = new Graph<Vector3>();
             doorGraph = new Graph<Vector3>();
 
-            dungeonGen.OnStartGeneration += DungeonGen_OnStartGeneration;
-            dungeonGen.OnEndGeneration += DungeonGen_OnEndGeneration;
+            _dungeonGen.OnStartGeneration += DungeonGen_OnStartGeneration;
+            _dungeonGen.OnEndGeneration += DungeonGen_OnEndGeneration;
         }
         void Update()
         {
@@ -47,17 +47,17 @@ using UnityEngine;
 
         public void MakeGraphKeysRoom(int i)
         {
-            Vector3 roomMiddle = new(doneRooms[i].x + doneRooms[i].width / 2, 0, doneRooms[i].y + doneRooms[i].height / 2);
+            Vector3 roomMiddle = new(_doneRooms[i].x + _doneRooms[i].width / 2, 0, _doneRooms[i].y + _doneRooms[i].height / 2);
             roomGraph.AddNode(roomMiddle);
         }
 
         public void GetGraphEdgesRoom(int i)
         {
-            foreach (var door in Doors)
+            foreach (var door in _doors)
             {
-                if (AlgorithmsUtils.Intersects(doneRooms[i], door))
+                if (AlgorithmsUtils.Intersects(_doneRooms[i], door))
                 {
-                    var middleRoom = new Vector3(doneRooms[i].position.x + doneRooms[i].width / 2, 0, doneRooms[i].position.y + doneRooms[i].height / 2);
+                    var middleRoom = new Vector3(_doneRooms[i].position.x + _doneRooms[i].width / 2, 0, _doneRooms[i].position.y + _doneRooms[i].height / 2);
                     Vector3 doorMiddle = new(door.x + door.width / 2f, 0, door.y + door.height / 2f);
                     roomGraph.AddEdge(middleRoom, doorMiddle);
                 }
@@ -66,14 +66,14 @@ using UnityEngine;
 
         public void MakeGraphKeysDoor(int i)
         {
-            Vector3 doorMiddle = new(Doors[i].x + Doors[i].width / 2f, 0, Doors[i].y + Doors[i].height / 2f);
+            Vector3 doorMiddle = new(_doors[i].x + _doors[i].width / 2f, 0, _doors[i].y + _doors[i].height / 2f);
             doorGraph.AddNode(doorMiddle);
         }
 
         [Button(enabledMode: EButtonEnableMode.Playmode)]
         public IEnumerator GenerateGraph()
         {
-            Random.InitState(dungeonGen.Seed);
+            Random.InitState(_dungeonGen.Seed);
             //Debug.Log("Current Seed in use = " + _dungeonGen.Seed);
 
             //Main --- Generator script testing
@@ -87,23 +87,23 @@ using UnityEngine;
 
         IEnumerator BuildGraph()
         {
-            //Debug.Log("building Graph");
+            //Debug.Log("building _Graph");
             roomGraph = new();
             doorGraph = new();
 
-            for (int i = 0; i < doneRooms.Count; i++)
+            for (int i = 0; i < _doneRooms.Count; i++)
             {
                 if (waitingType != WaitingType.Instant) yield return CustomWait(waitingType, splitDelay);
                 MakeGraphKeysRoom(i);
             }
 
-            for (int i = 0; i < Doors.Count; i++)
+            for (int i = 0; i < _doors.Count; i++)
             {
                 if (waitingType != WaitingType.Instant) yield return CustomWait(waitingType, splitDelay);
                 MakeGraphKeysDoor(i);
             }
 
-            for (int i = 0; i < doneRooms.Count; i++)
+            for (int i = 0; i < _doneRooms.Count; i++)
             {
                 if (waitingType != WaitingType.Instant) yield return CustomWait(waitingType, splitDelay);
                 GetGraphEdgesRoom(i);
@@ -114,8 +114,8 @@ using UnityEngine;
 
         public IEnumerator ReBuildGraph()
         {
-            doneRooms = dungeonGen.doneRooms;
-            Doors = dungeonGen.doors;
+            _doneRooms = _dungeonGen.doneRooms;
+            _doors = _dungeonGen.doors;
             roomGraph.ClearGraph();
             doorGraph.ClearGraph();
             yield return BuildGraph();

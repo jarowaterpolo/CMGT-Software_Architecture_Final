@@ -1,4 +1,4 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
     using System.Collections;
     using System.Collections.Generic;
@@ -6,9 +6,9 @@ namespace JJNDungeonGeneration
 
     public class AddDungeonAssets : Generator
     {
-        private NewDungeonGenerator dungeonGen;
-        private GraphGenerator graphGen;
-        private DeleteDoors deleteDoors;
+        private NewDungeonGenerator _dungeonGen;
+        private GraphGenerator _graphGen;
+        private DeleteDoors _deleteDoors;
 
         [SerializeField]
         private GameObject wallPrefab;
@@ -19,24 +19,24 @@ namespace JJNDungeonGeneration
         [SerializeField]
         private Transform dungeonParent;
 
-        private RectInt savedRoom;
+        private RectInt _savedRoom;
 
-        private Vector3 overallOffset = new(.5f, 0, .5f);
-        private Vector3 doorOffset = new();
+        private Vector3 _overallOffset = new(.5f, 0, .5f);
+        private Vector3 _doorOffset = new();
 
-        HashSet<Vector3> wallPositions = new();
-        HashSet<Vector3> floorPositions = new();
+        HashSet<Vector3> _wallPositions = new();
+        HashSet<Vector3> _floorPositions = new();
 
         private void Start()
         {
-            dungeonGen = GetComponent<NewDungeonGenerator>();
-            graphGen = GetComponent<GraphGenerator>();
-            deleteDoors = GetComponent<DeleteDoors>();
+            _dungeonGen = GetComponent<NewDungeonGenerator>();
+            _graphGen = GetComponent<GraphGenerator>();
+            _deleteDoors = GetComponent<DeleteDoors>();
 
-            dungeonGen.OnStartGeneration += DungeonGen_OnStartGeneration;
+            _dungeonGen.OnStartGeneration += DungeonGen_OnStartGeneration;
 
 
-            //deleteDoors.OnEndGeneration += deleteDoors_OnEndGeneration;
+            //_deleteDoors.OnEndGeneration += deleteDoors_OnEndGeneration;
         }
 
         private void DungeonGen_OnStartGeneration()
@@ -48,9 +48,9 @@ namespace JJNDungeonGeneration
                 Destroy(child.gameObject);
             }
 
-            savedRoom = RectInt.zero;
-            wallPositions.Clear();
-            floorPositions.Clear();
+            _savedRoom = RectInt.zero;
+            _wallPositions.Clear();
+            _floorPositions.Clear();
         }
 
         private void deleteDoors_OnEndGeneration()
@@ -81,35 +81,35 @@ namespace JJNDungeonGeneration
 
         private IEnumerator SpawnWallsForRooms()
         {
-            savedRoom = RectInt.zero;
+            _savedRoom = RectInt.zero;
 
-            foreach (var door in dungeonGen.doors)
+            foreach (var door in _dungeonGen.doors)
             {
-                if (dungeonGen.doorSize > 1)
+                if (_dungeonGen.doorSize > 1)
                 {
-                    var doorSize = dungeonGen.doorSize;
+                    var doorSize = _dungeonGen.doorSize;
 
                     for (int i = 0; i < doorSize; i++)
                     {
                         //Debug.Log("doorsize = " + i);
                         if (door.width > door.height)
                         {
-                            doorOffset = new(i, 0, 0);
+                            _doorOffset = new(i, 0, 0);
                         }
                         else
                         {
-                            doorOffset = new(0, 0, i);
+                            _doorOffset = new(0, 0, i);
                         }
-                        wallPositions.Add(new Vector3(door.x, 0, door.y) + overallOffset + doorOffset);
+                        _wallPositions.Add(new Vector3(door.x, 0, door.y) + _overallOffset + _doorOffset);
                     }
                 }
                 else
                 {
-                    wallPositions.Add(new Vector3(door.x, 0, door.y) + overallOffset);
+                    _wallPositions.Add(new Vector3(door.x, 0, door.y) + _overallOffset);
                 }
             }
 
-            foreach (var room in dungeonGen.doneRooms)
+            foreach (var room in _dungeonGen.doneRooms)
             {
                 //SpawnWallsForRoom(room);
                 yield return SpawnWallsForRoom(room);
@@ -120,7 +120,7 @@ namespace JJNDungeonGeneration
         {
             for (int i = room.xMin; i < room.xMax; i++)
             {
-                Vector3 spawnPos = new Vector3(i, 0, room.yMin) + overallOffset;
+                Vector3 spawnPos = new Vector3(i, 0, room.yMin) + _overallOffset;
 
                 GameObject horizontalWallFront = AddWall(spawnPos);
                 if (horizontalWallFront != null)
@@ -141,7 +141,7 @@ namespace JJNDungeonGeneration
 
             for (int i = room.yMin; i < room.yMax; i++)
             {
-                Vector3 spawnPos = new Vector3(room.xMin, 0, i) + overallOffset;
+                Vector3 spawnPos = new Vector3(room.xMin, 0, i) + _overallOffset;
 
                 GameObject verticalWallLeft = AddWall(spawnPos);
                 if (verticalWallLeft != null)
@@ -163,43 +163,43 @@ namespace JJNDungeonGeneration
 
         private GameObject AddWall(Vector3 spawnPos)
         {
-            if (wallPositions.Contains(spawnPos)) return null;
+            if (_wallPositions.Contains(spawnPos)) return null;
 
             GameObject Wall = Instantiate(wallPrefab, spawnPos, Quaternion.identity, dungeonParent);
-            wallPositions.Add(Wall.transform.position);
+            _wallPositions.Add(Wall.transform.position);
 
             return Wall;
         }
         private IEnumerator SpawnFloorsForRooms()
         {
-            savedRoom = RectInt.zero;
+            _savedRoom = RectInt.zero;
 
-            for (int i = 0; i < dungeonGen.doneRooms.Count; i++)
+            for (int i = 0; i < _dungeonGen.doneRooms.Count; i++)
             {
-                var room = dungeonGen.doneRooms[i];
+                var room = _dungeonGen.doneRooms[i];
                 //SpawnFloorForRooms(room);
                 yield return SpawnFloorForRooms(room);
             }
 
-            foreach (var door in dungeonGen.doors)
+            foreach (var door in _dungeonGen.doors)
             {
                 Vector3 spawnPos = new();
-                if (dungeonGen.doorSize > 1)
+                if (_dungeonGen.doorSize > 1)
                 {
-                    var doorSize = dungeonGen.doorSize;
+                    var doorSize = _dungeonGen.doorSize;
 
                     for (int i = 0; i < doorSize; i++)
                     {
                         //Debug.Log("doorsize = " + i);
                         if (door.width > door.height)
                         {
-                            doorOffset = new(i, 0, 0);
+                            _doorOffset = new(i, 0, 0);
                         }
                         else
                         {
-                            doorOffset = new(0, 0, i);
+                            _doorOffset = new(0, 0, i);
                         }
-                        spawnPos = new Vector3(door.x, 0, door.y) + overallOffset + doorOffset;
+                        spawnPos = new Vector3(door.x, 0, door.y) + _overallOffset + _doorOffset;
                         GameObject floorPiece = AddFloor(spawnPos);
                         if (floorPiece != null)
                         {
@@ -210,7 +210,7 @@ namespace JJNDungeonGeneration
                 }
                 else
                 {
-                    spawnPos = new Vector3(door.x, 0, door.y) + overallOffset;
+                    spawnPos = new Vector3(door.x, 0, door.y) + _overallOffset;
                     GameObject floorPiece = AddFloor(spawnPos);
                     if (floorPiece != null)
                     {
@@ -227,7 +227,7 @@ namespace JJNDungeonGeneration
             {
                 for (int j = room.yMin + 1; j < room.yMax - 1; j++)
                 {
-                    Vector3 spawnPos = new Vector3(i, 0, j) + overallOffset;
+                    Vector3 spawnPos = new Vector3(i, 0, j) + _overallOffset;
 
                     GameObject floorPiece = AddFloor(spawnPos);
                     if (floorPiece != null)
@@ -241,10 +241,10 @@ namespace JJNDungeonGeneration
 
         private GameObject AddFloor(Vector3 spawnPos)
         {
-            if (floorPositions.Contains(spawnPos)) return null;
+            if (_floorPositions.Contains(spawnPos)) return null;
 
             GameObject floorPiece = Instantiate(floorPrefab, spawnPos, Quaternion.Euler(90, 0, 0), dungeonParent);
-            floorPositions.Add(floorPiece.transform.position);
+            _floorPositions.Add(floorPiece.transform.position);
 
             return floorPiece;
         }

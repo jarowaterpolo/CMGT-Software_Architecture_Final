@@ -8,7 +8,7 @@ namespace JJN.PathFinding
     {
         public override List<Vector3> DFS(Vector3 start, Vector3 end)
         {
-            //Use this "Discovered" list to see the nodes in the visual debugging used on OnDrawGizmos()
+            //Use this "_Discovered" list to see the nodes in the visual debugging used on OnDrawGizmos()
             Discovered.Clear();
 
             Stack<Vector3> ToDo = new();

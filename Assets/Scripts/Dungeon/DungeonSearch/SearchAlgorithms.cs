@@ -1,4 +1,4 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
     using System;
     using System.Collections.Generic;
@@ -7,18 +7,18 @@ namespace JJNDungeonGeneration
 
     public class SearchAlgorithms<T>
     {
-        private HashSet<T> discoveredNodes = new();
+        private HashSet<T> _discoveredNodes = new();
 
         public void BFS(Graph<T> graph, T StartNode, Action<T> visitAction)
         {
-            discoveredNodes.Clear();
+            _discoveredNodes.Clear();
             Debug.Log("BFS Started:");
 
             Queue<T> ToDo = new();
             Dictionary<T, List<T>> adjacents = new();
 
             ToDo.Enqueue(StartNode);
-            discoveredNodes.Add(StartNode);
+            _discoveredNodes.Add(StartNode);
 
             while (ToDo.Count > 0)
             {
@@ -30,7 +30,7 @@ namespace JJNDungeonGeneration
 
                 foreach (T neighbor in neighbors)
                 {
-                    if (!discoveredNodes.Contains(neighbor))
+                    if (!_discoveredNodes.Contains(neighbor))
                     {
                         if (!adjacents.ContainsKey(currentNode))
                         {
@@ -39,7 +39,7 @@ namespace JJNDungeonGeneration
 
                         adjacents[currentNode].Add(neighbor);
 
-                        discoveredNodes.Add(neighbor);
+                        _discoveredNodes.Add(neighbor);
                         ToDo.Enqueue(neighbor);
                     }
                 }
@@ -48,14 +48,14 @@ namespace JJNDungeonGeneration
         }
         public (bool allReachable, Dictionary<T, List<T>> Adjacents) BFS_DungeonGeneration(Graph<T> graph, T StartNode, Action<T> visitAction)
         {
-            discoveredNodes.Clear();
+            _discoveredNodes.Clear();
             //Debug.Log("BFS_DungeonGeneration Started:");
 
             Queue<T> ToDo = new();
             Dictionary<T, List<T>> adjacents = new();
 
             ToDo.Enqueue(StartNode);
-            discoveredNodes.Add(StartNode);
+            _discoveredNodes.Add(StartNode);
 
             while (ToDo.Count > 0)
             {
@@ -67,7 +67,7 @@ namespace JJNDungeonGeneration
 
                 foreach (T neighbor in neighbors)
                 {
-                    if (!discoveredNodes.Contains(neighbor))
+                    if (!_discoveredNodes.Contains(neighbor))
                     {
                         if (!adjacents.ContainsKey(currentNode))
                         {
@@ -76,20 +76,20 @@ namespace JJNDungeonGeneration
 
                         adjacents[currentNode].Add(neighbor);
 
-                        discoveredNodes.Add(neighbor);
+                        _discoveredNodes.Add(neighbor);
                         ToDo.Enqueue(neighbor);
                     }
                 }
 
             }
 
-            bool allNodesReachable = graph.GetKeyList().Count == discoveredNodes.Count;
+            bool allNodesReachable = graph.GetKeyList().Count == _discoveredNodes.Count;
             return (allNodesReachable, adjacents);
         }
 
         public List<T> BFS_ShortestPathFinder(Graph<T> graph, T[] NodeRoute, Action<T> visitAction)
         {
-            discoveredNodes.Clear();
+            _discoveredNodes.Clear();
             Debug.Log("BFS_ShortestPathFinder Started:");
 
             var StartNode = NodeRoute[0];
@@ -100,7 +100,7 @@ namespace JJNDungeonGeneration
             var currentNode = StartNode;
 
             ToDo.Enqueue(currentNode);
-            discoveredNodes.Add(currentNode);
+            _discoveredNodes.Add(currentNode);
 
             while (ToDo.Count > 0)
             {
@@ -115,9 +115,9 @@ namespace JJNDungeonGeneration
 
                 foreach (T neighbor in neighbors)
                 {
-                    if (!discoveredNodes.Contains(neighbor))
+                    if (!_discoveredNodes.Contains(neighbor))
                     {
-                        discoveredNodes.Add(neighbor);
+                        _discoveredNodes.Add(neighbor);
                         ToDo.Enqueue(neighbor);
                         parentMap[neighbor] = currentNode;
                     }

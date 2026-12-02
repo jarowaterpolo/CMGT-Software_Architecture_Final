@@ -1,15 +1,15 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
     using UnityEngine;
 
     public class DungeonCam : MonoBehaviour
     {
         public Camera cam;
-        private NewDungeonGenerator dungeonGen;
+        private NewDungeonGenerator _dungeonGen;
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
-            dungeonGen = FindAnyObjectByType<NewDungeonGenerator>();
+            _dungeonGen = FindAnyObjectByType<NewDungeonGenerator>();
             // 64 - 32
             // 30 - 50 - 15
 
@@ -24,7 +24,7 @@ namespace JJNDungeonGeneration
         }
         public void UpdateCam()
         {
-            Vector3 CamPos = new(dungeonGen.startRoom.width / 256f * 120f, 100f * (dungeonGen.startRoom.width / 256f + dungeonGen.startRoom.height / 128f), dungeonGen.startRoom.height / 64f * 35f);
+            Vector3 CamPos = new(_dungeonGen.startRoom.width / 256f * 120f, 100f * (_dungeonGen.startRoom.width / 256f + _dungeonGen.startRoom.height / 128f), _dungeonGen.startRoom.height / 64f * 35f);
             cam.transform.position = CamPos;
         }
     }

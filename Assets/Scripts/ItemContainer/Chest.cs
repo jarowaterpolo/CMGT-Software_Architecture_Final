@@ -7,14 +7,14 @@ using JJN.ItemSystem;
 namespace JJNDungeonGeneration
 {
     /// <summary>
-    /// Controls the chests in 2D scene, give an item when opened if the chest has
+    /// Controls the chests in 2D scene, give an item when _opened if the chest has
     /// an ItemContainer component.
     /// </summary>
     public class Chest : MonoBehaviour
     {
         [SerializeField]
         private bool readyToOpen = false;
-        private bool opened = false;
+        private bool _opened = false;
 
         private void OnEnable()
         {
@@ -30,10 +30,10 @@ namespace JJNDungeonGeneration
         {
             //OpenItemContainerEventData openItemContainerEventData = (OpenItemContainerEventData)eventData;
 
-            if (readyToOpen && !opened)
+            if (readyToOpen && !_opened)
             {
                 readyToOpen = false;
-                opened = true;
+                _opened = true;
 
                 ItemContainer itemContainer = GetComponent<ItemContainer>();
                 if (itemContainer != null)

@@ -1,71 +1,70 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
-using System.Collections.Generic;
-using System.Linq;
+    using System.Collections.Generic;
+    using System.Linq;
 
-public class Graph<T>
-{
-    private Dictionary<T, List<T>> adjacencyList;
-    public Graph()
+    public class Graph<T>
     {
-        adjacencyList = new Dictionary<T, List<T>>();
-    }
-
-    public void AddNode(T node)
-    {
-        if (!adjacencyList.ContainsKey(node))
+        private Dictionary<T, List<T>> _adjacencyList;
+        public Graph()
         {
-            adjacencyList[node] = new List<T>();
-        }
-    }
-
-    public void AddEdge(T fromNode, T toNode)
-    {
-        if (!adjacencyList.ContainsKey(fromNode))
-        {
-            AddNode(fromNode);
-        }
-        if (!adjacencyList.ContainsKey(toNode))
-        {
-            AddNode(toNode);
+            _adjacencyList = new Dictionary<T, List<T>>();
         }
 
-        adjacencyList[fromNode].Add(toNode);
-        adjacencyList[toNode].Add(fromNode);
-    }
-    public T GetFirstKey()
-    {
-        return adjacencyList.Keys.First();
-    }
-    public List<T> GetKeyList() 
-    {
-        return new List<T>(adjacencyList.Keys);
-    }
+        public void AddNode(T node)
+        {
+            if (!_adjacencyList.ContainsKey(node))
+            {
+                _adjacencyList[node] = new List<T>();
+            }
+        }
 
-    public IEnumerable<T> GetKeys()
-    {
-        return adjacencyList.Keys;
-    }
+        public void AddEdge(T fromNode, T toNode)
+        {
+            if (!_adjacencyList.ContainsKey(fromNode))
+            {
+                AddNode(fromNode);
+            }
+            if (!_adjacencyList.ContainsKey(toNode))
+            {
+                AddNode(toNode);
+            }
 
-    public bool ContainsNode(T node)
-    {
-        return adjacencyList.ContainsKey(node);
-    }
+            _adjacencyList[fromNode].Add(toNode);
+            _adjacencyList[toNode].Add(fromNode);
+        }
+        public T GetFirstKey()
+        {
+            return _adjacencyList.Keys.First();
+        }
+        public List<T> GetKeyList()
+        {
+            return new List<T>(_adjacencyList.Keys);
+        }
 
-    public List<T> GetNeighbors(T node)
-    {
-        return new List<T>(adjacencyList[node]);
-    }
+        public IEnumerable<T> GetKeys()
+        {
+            return _adjacencyList.Keys;
+        }
 
-    public int Count()
-    {
-        return adjacencyList.Count;
-    }
+        public bool ContainsNode(T node)
+        {
+            return _adjacencyList.ContainsKey(node);
+        }
 
-    public void ClearGraph()
-    {
-        adjacencyList.Clear();
-    }
-}
+        public List<T> GetNeighbors(T node)
+        {
+            return new List<T>(_adjacencyList[node]);
+        }
 
+        public int Count()
+        {
+            return _adjacencyList.Count;
+        }
+
+        public void ClearGraph()
+        {
+            _adjacencyList.Clear();
+        }
+    }
 }

@@ -6,21 +6,21 @@ namespace JJN.PlayerSystem.Presenters
 {
     public class XPLVLTextPresenter : MonoBehaviour
     {
-        private TMP_Text lvlText;
+        private TMP_Text _lvlText;
         public void SetLvlText(int lvl, int maxLvl)
         {
-            if (lvlText == null)
+            if (_lvlText == null)
             {
-                lvlText = GetComponent<TMP_Text>();
+                _lvlText = GetComponent<TMP_Text>();
             }
 
             if (lvl > maxLvl)
             {
-                lvlText.text = $"MaxLvl";
+                _lvlText.text = $"MaxLvl";
             }
             else
             {
-                lvlText.text = $"Lvl:{lvl}";
+                _lvlText.text = $"Lvl:{lvl}";
             }
         }
         private void OnEnable()

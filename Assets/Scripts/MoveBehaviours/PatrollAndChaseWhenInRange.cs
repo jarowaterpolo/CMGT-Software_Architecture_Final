@@ -1,7 +1,5 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace PlayerSystem.Movement
 {
@@ -15,51 +13,51 @@ namespace PlayerSystem.Movement
         [SerializeField]
         private Vector2 patrollRange = new(5,5);
 
-        private Vector3 startPos;
-        private Vector3 patrolTagetPos;
+        private Vector3 _startPos;
+        private Vector3 _patrolTagetPos;
 
-        private bool targetInRange;
-        private Vector3 targetPosition;
+        private bool _targetInRange;
+        private Vector3 _targetPosition;
 
         private void Start()
         {
-            startPos = transform.position;
+            _startPos = transform.position;
             StartCoroutine(SetPartolTarget());
         }
         private void Update()
         {
-            targetInRange = Vector3.Distance(transform.position, targetPosition) < targetRange;
+            _targetInRange = Vector3.Distance(transform.position, _targetPosition) < targetRange;
         }
         public void FixedUpdate()
         {
-            if (targetInRange) 
+            if (_targetInRange) 
             {
-                if (targetPosition - transform.position == Vector3.zero) return;
-                var look = Quaternion.LookRotation(targetPosition - transform.position);
+                if (_targetPosition - transform.position == Vector3.zero) return;
+                var look = Quaternion.LookRotation(_targetPosition - transform.position);
                 look.x = 0; look.z = 0;
-                //transform.LookAt(targetPosition);
+                //_transform.LookAt(_targetPosition);
                 transform.rotation = look;
-                transform.position = Vector3.MoveTowards(transform.position, targetPosition, Time.deltaTime);
+                transform.position = Vector3.MoveTowards(transform.position, _targetPosition, Time.deltaTime);
             }
             else
             {
-                if (patrolTagetPos - transform.position == Vector3.zero) return;
-                var look = Quaternion.LookRotation(patrolTagetPos - transform.position);
+                if (_patrolTagetPos - transform.position == Vector3.zero) return;
+                var look = Quaternion.LookRotation(_patrolTagetPos - transform.position);
                 look.x = 0; look.z = 0;
-                //transform.LookAt(patrolTagetPos);
+                //_transform.LookAt(_patrolTagetPos);
                 transform.rotation = look;
-                transform.position = Vector3.MoveTowards(transform.position, patrolTagetPos, Time.deltaTime);
+                transform.position = Vector3.MoveTowards(transform.position, _patrolTagetPos, Time.deltaTime);
             }
         }
         private IEnumerator SetPartolTarget()
         {
             yield return new WaitForSeconds(patrollChangeTargetDelay);
-            patrolTagetPos = new(startPos.x + Random.Range(-patrollRange.x, patrollRange.x), startPos.y, startPos.z + Random.Range(-patrollRange.y, patrollRange.y));
+            _patrolTagetPos = new(_startPos.x + Random.Range(-patrollRange.x, patrollRange.x), _startPos.y, _startPos.z + Random.Range(-patrollRange.y, patrollRange.y));
             StartCoroutine(SetPartolTarget());
         }
         public override void SetTargetPosition(Vector3 targetPos)
         {
-            targetPosition = targetPos;
+            _targetPosition = targetPos;
         }
 
         private void OnDrawGizmos()

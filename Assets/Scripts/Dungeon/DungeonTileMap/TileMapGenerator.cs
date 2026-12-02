@@ -1,60 +1,59 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
-using UnityEngine;
-public class TileMapGenerator : Generator
-{
-    private NewDungeonGenerator dungeonGen;
-    private DeleteDoors deleteDoors;
-
-    private int[,] tileMap;
-    private void Start()
+    using UnityEngine;
+    public class TileMapGenerator : Generator
     {
-        dungeonGen = GetComponent<NewDungeonGenerator>();
-        deleteDoors = GetComponent<DeleteDoors>();
+        private NewDungeonGenerator _dungeonGen;
+        private DeleteDoors _deleteDoors;
 
-        deleteDoors.OnEndGeneration += deleteDoors_OnEndGeneration;
-    }
-
-    private void deleteDoors_OnEndGeneration()
-    {
-        GenerateTileMap();
-    }
-
-    public void GenerateTileMap()
-    {
-        DispatchOnStartGenerationEvent();
-
-        int[,] tilemap = new int[dungeonGen.startRoom.height, dungeonGen.startRoom.width];
-        int rows = tilemap.GetLength(0);
-        int cols = tilemap.GetLength(1);
-
-        for (int i = 0; i < rows; i++) 
+        private int[,] _tileMap;
+        private void Start()
         {
-            for (int j = 0; j < cols; j++) 
+            _dungeonGen = GetComponent<NewDungeonGenerator>();
+            _deleteDoors = GetComponent<DeleteDoors>();
+
+            _deleteDoors.OnEndGeneration += deleteDoors_OnEndGeneration;
+        }
+
+        private void deleteDoors_OnEndGeneration()
+        {
+            GenerateTileMap();
+        }
+
+        public void GenerateTileMap()
+        {
+            DispatchOnStartGenerationEvent();
+
+            int[,] tilemap = new int[_dungeonGen.startRoom.height, _dungeonGen.startRoom.width];
+            int rows = tilemap.GetLength(0);
+            int cols = tilemap.GetLength(1);
+
+            for (int i = 0; i < rows; i++)
             {
-                tilemap[i, j] = 0;
+                for (int j = 0; j < cols; j++)
+                {
+                    tilemap[i, j] = 0;
+                }
             }
+
+            foreach (var room in _dungeonGen.doneRooms)
+            {
+                AlgorithmsUtils.FillRectangleOutline(tilemap, room, 1);
+            }
+
+            foreach (var door in _dungeonGen.doors)
+            {
+                AlgorithmsUtils.FillRectangle(tilemap, door, 0);
+            }
+
+            _tileMap = tilemap;
+
+            DispatchOnEndGenerationEvent();
         }
 
-        foreach (var room in dungeonGen.doneRooms)
+        public int[,] GetTileMap()
         {
-            AlgorithmsUtils.FillRectangleOutline(tilemap, room, 1);
+            return _tileMap;
         }
-
-        foreach (var door in dungeonGen.doors)
-        {
-            AlgorithmsUtils.FillRectangle(tilemap, door, 0);
-        }
-
-        tileMap = tilemap;
-
-        DispatchOnEndGenerationEvent();
     }
-
-    public int[,] GetTileMap()
-    {
-        return tileMap;
-    }
-}
-
 }

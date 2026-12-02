@@ -9,7 +9,7 @@ namespace JJN.PathFinding
         public override List<Vector3> AStar(Vector3 start, Vector3 end)
         {
             Debug.Log("start A* pathfinding");
-            //Use this "Discovered" list to see the nodes in the visual debugging used on OnDrawGizmos()
+            //Use this "_Discovered" list to see the nodes in the visual debugging used on OnDrawGizmos()
             Discovered.Clear();
 
             Dictionary<Vector3, float> costMap = new();

@@ -1,4 +1,4 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
 using System.Collections;
 using System.Collections.Generic;
@@ -6,27 +6,27 @@ using UnityEngine;
 
     public class DeleteRooms : Generator
     {
-        private NewDungeonGenerator dungeonGen;
-        private GraphGenerator graphGen;
-        private SearchDungeon searchDungeon;
+        private NewDungeonGenerator _dungeonGen;
+        private GraphGenerator _graphGen;
+        private SearchDungeon _searchDungeon;
 
         public float deletePercent = 10;
         public bool deleteSmallestRoom = true;
 
-        private RectInt savedRoom;
-        private List<RectInt> savedDoors = new();
+        private RectInt _savedRoom;
+        private List<RectInt> _savedDoors = new();
 
-        private int amountOfRoomsToDelete;
+        private int _amountOfRoomsToDelete;
 
-        private HashSet<RectInt> checkedRooms = new();
+        private HashSet<RectInt> _checkedRooms = new();
 
         private void Start()
         {
-            dungeonGen = GetComponent<NewDungeonGenerator>();
-            graphGen = GetComponent<GraphGenerator>();
-            searchDungeon = GetComponent<SearchDungeon>();
+            _dungeonGen = GetComponent<NewDungeonGenerator>();
+            _graphGen = GetComponent<GraphGenerator>();
+            _searchDungeon = GetComponent<SearchDungeon>();
 
-            searchDungeon.OnEndGeneration += searchDungeonOnEndGeneration;
+            _searchDungeon.OnEndGeneration += searchDungeonOnEndGeneration;
         }
 
         private void searchDungeonOnEndGeneration()
@@ -37,21 +37,21 @@ using UnityEngine;
 
         private IEnumerator StartDeleting()
         {
-            checkedRooms.Clear();
+            _checkedRooms.Clear();
 
             DispatchOnStartGenerationEvent();
 
 
-            amountOfRoomsToDelete = (int)(dungeonGen.doneRooms.Count * deletePercent / 100);
-            //Debug.Log("need to delete " + amountOfRoomsToDelete + " Rooms");
+            _amountOfRoomsToDelete = (int)(_dungeonGen.doneRooms.Count * deletePercent / 100);
+            //Debug.Log("need to delete " + _amountOfRoomsToDelete + " Rooms");
 
-            while (amountOfRoomsToDelete > 0)
+            while (_amountOfRoomsToDelete > 0)
             {
                 yield return null;
 
                 bool addBackRoom = false;
 
-                if (searchDungeon.allRoomsReachable)
+                if (_searchDungeon.allRoomsReachable)
                 {
                     DeleteRoom();
                     //Debug.Log("room deleted");
@@ -59,33 +59,33 @@ using UnityEngine;
                 else
                 {
                     AddRoom();
-                    amountOfRoomsToDelete++;
+                    _amountOfRoomsToDelete++;
                     addBackRoom = true;
                 }
 
-                yield return StartCoroutine(graphGen.ReBuildGraph());
-                yield return StartCoroutine(searchDungeon.Search());
+                yield return StartCoroutine(_graphGen.ReBuildGraph());
+                yield return StartCoroutine(_searchDungeon.Search());
                 if (waitingType != WaitingType.Instant) yield return CustomWait(waitingType, splitDelay);
 
-                if (searchDungeon.allRoomsReachable && addBackRoom == true)
+                if (_searchDungeon.allRoomsReachable && addBackRoom == true)
                 {
                     break;
                 }
             }
 
-            if (!searchDungeon.allRoomsReachable)
+            if (!_searchDungeon.allRoomsReachable)
             {
                 AddRoom();
-                amountOfRoomsToDelete++;
+                _amountOfRoomsToDelete++;
 
             }
 
-            yield return StartCoroutine(graphGen.ReBuildGraph());
-            yield return StartCoroutine(searchDungeon.Search());
+            yield return StartCoroutine(_graphGen.ReBuildGraph());
+            yield return StartCoroutine(_searchDungeon.Search());
             //Debug.Log("room added");
             //Debug.Log($"there are {_dungeonGen.Overlaps.Count} overlaps");
-            dungeonGen.Overlaps.Clear();
-            yield return StartCoroutine(dungeonGen.MakeOverlaps());
+            _dungeonGen.Overlaps.Clear();
+            yield return StartCoroutine(_dungeonGen.MakeOverlaps());
             //Debug.Log($"there are {_dungeonGen.Overlaps.Count} overlaps");
 
             DispatchOnEndGenerationEvent();
@@ -95,57 +95,57 @@ using UnityEngine;
         {
             if (!deleteSmallestRoom)
             {
-                savedRoom = dungeonGen.doneRooms[Random.Range(0, dungeonGen.doneRooms.Count)];
+                _savedRoom = _dungeonGen.doneRooms[Random.Range(0, _dungeonGen.doneRooms.Count)];
             }
             else
             {
-                savedDoors.Clear();
-                RectInt smallestRoom = dungeonGen.doneRooms[0];
+                _savedDoors.Clear();
+                RectInt smallestRoom = _dungeonGen.doneRooms[0];
 
-                foreach (var room in dungeonGen.doneRooms)
+                foreach (var room in _dungeonGen.doneRooms)
                 {
                     int smallestRoomSize = smallestRoom.width * smallestRoom.height;
                     int currentRoomSize = room.width * room.height;
 
-                    if (currentRoomSize < smallestRoomSize && !checkedRooms.Contains(room))
+                    if (currentRoomSize < smallestRoomSize && !_checkedRooms.Contains(room))
                     {
                         smallestRoom = room;
                     }
                 }
 
-                savedRoom = smallestRoom;
-                checkedRooms.Add(savedRoom);
+                _savedRoom = smallestRoom;
+                _checkedRooms.Add(_savedRoom);
             }
 
-            for (int i = 0; i < dungeonGen.doors.Count; i++)
+            for (int i = 0; i < _dungeonGen.doors.Count; i++)
             {
-                if (savedRoom.Overlaps(dungeonGen.doors[i]))
+                if (_savedRoom.Overlaps(_dungeonGen.doors[i]))
                 {
                     //Debug.Log("door " + i + " was added " + _dungeonGen.doors[i].ToString());
-                    savedDoors.Add(dungeonGen.doors[i]);
+                    _savedDoors.Add(_dungeonGen.doors[i]);
                 }
             }
 
-            dungeonGen.doneRooms.Remove(savedRoom);
+            _dungeonGen.doneRooms.Remove(_savedRoom);
 
-            foreach (var door in savedDoors)
+            foreach (var door in _savedDoors)
             {
-                dungeonGen.doors.Remove(door);
+                _dungeonGen.doors.Remove(door);
             }
 
-            amountOfRoomsToDelete--;
+            _amountOfRoomsToDelete--;
         }
 
         public void AddRoom()
         {
-            dungeonGen.doneRooms.Add(savedRoom);
+            _dungeonGen.doneRooms.Add(_savedRoom);
 
-            foreach (var door in savedDoors)
+            foreach (var door in _savedDoors)
             {
-                dungeonGen.doors.Add(door);
+                _dungeonGen.doors.Add(door);
             }
 
-            savedDoors.Clear();
+            _savedDoors.Clear();
         }
     }
 

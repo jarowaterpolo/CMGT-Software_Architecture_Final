@@ -1,4 +1,4 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
     using System;
     using System.Collections;
@@ -17,22 +17,22 @@ namespace JJNDungeonGeneration
 
     public class PathFinder : Generator
     {
-        private TileMapGraph tileMapGraph;
+        private TileMapGraph _tileMapGraph;
 
-        private Vector3 startNode;
-        private Vector3 endNode;
+        private Vector3 _startNode;
+        private Vector3 _endNode;
 
         public List<Vector3> Path = new List<Vector3>();
-        HashSet<Vector3> Discovered = new HashSet<Vector3>();
+        HashSet<Vector3> _Discovered = new HashSet<Vector3>();
 
-        private Graph<Vector3> Graph;
+        private Graph<Vector3> _Graph;
 
         public Algorithms algorithm = Algorithms.BFS;
 
         void Start()
         {
-            tileMapGraph = GetComponent<TileMapGraph>();
-            Graph = tileMapGraph.graphNodes;
+            _tileMapGraph = GetComponent<TileMapGraph>();
+            _Graph = _tileMapGraph.graphNodes;
         }
 
         private Vector3 GetClosestNodeToPosition(Vector3 position)
@@ -40,7 +40,7 @@ namespace JJNDungeonGeneration
             Vector3 closestNode = Vector3.zero;
             float closestDistance = Mathf.Infinity;
 
-            foreach (var node in Graph.GetKeys())
+            foreach (var node in _Graph.GetKeys())
             {
                 float dist = (node - position).sqrMagnitude;
 
@@ -60,24 +60,24 @@ namespace JJNDungeonGeneration
         {
             Vector3 playerPosition = from;
 
-            startNode = GetClosestNodeToPosition(playerPosition);
-            endNode = GetClosestNodeToPosition(to);
+            _startNode = GetClosestNodeToPosition(playerPosition);
+            _endNode = GetClosestNodeToPosition(to);
 
             List<Vector3> shortestPath = new List<Vector3>();
 
             switch (algorithm)
             {
                 case Algorithms.BFS:
-                    shortestPath = BFS(startNode, endNode);
+                    shortestPath = BFS(_startNode, _endNode);
                     break;
                 case Algorithms.DFS:
-                    shortestPath = DFS(startNode, endNode);
+                    shortestPath = DFS(_startNode, _endNode);
                     break;
                 case Algorithms.Dijkstra:
-                    shortestPath = Dijkstra(startNode, endNode);
+                    shortestPath = Dijkstra(_startNode, _endNode);
                     break;
                 case Algorithms.AStar:
-                    shortestPath = AStar(startNode, endNode);
+                    shortestPath = AStar(_startNode, _endNode);
                     break;
             }
 
@@ -88,15 +88,15 @@ namespace JJNDungeonGeneration
 
         List<Vector3> BFS(Vector3 start, Vector3 end)
         {
-            //Use this "Discovered" list to see the nodes in the visual debugging used on OnDrawGizmos()
-            Discovered.Clear();
+            //Use this "_Discovered" list to see the nodes in the visual debugging used on OnDrawGizmos()
+            _Discovered.Clear();
 
             Queue<Vector3> ToDo = new();
             Dictionary<Vector3, Vector3> parentMap = new();
             Vector3 currentNode = start;
 
             ToDo.Enqueue(currentNode);
-            Discovered.Add(currentNode);
+            _Discovered.Add(currentNode);
 
             while (ToDo.Count > 0)
             {
@@ -107,13 +107,13 @@ namespace JJNDungeonGeneration
                     return ReconstructPath(parentMap, start, end);
                 }
 
-                var neighbors = Graph.GetNeighbors(currentNode);
+                var neighbors = _Graph.GetNeighbors(currentNode);
 
                 foreach (Vector3 neighbor in neighbors)
                 {
-                    if (!Discovered.Contains(neighbor))
+                    if (!_Discovered.Contains(neighbor))
                     {
-                        Discovered.Add(neighbor);
+                        _Discovered.Add(neighbor);
                         ToDo.Enqueue(neighbor);
                         parentMap[neighbor] = currentNode;
                     }
@@ -126,15 +126,15 @@ namespace JJNDungeonGeneration
 
         List<Vector3> DFS(Vector3 start, Vector3 end)
         {
-            //Use this "Discovered" list to see the nodes in the visual debugging used on OnDrawGizmos()
-            Discovered.Clear();
+            //Use this "_Discovered" list to see the nodes in the visual debugging used on OnDrawGizmos()
+            _Discovered.Clear();
 
             Stack<Vector3> ToDo = new();
             Dictionary<Vector3, Vector3> parentMap = new();
             Vector3 currentNode = start;
 
             ToDo.Push(currentNode);
-            Discovered.Add(currentNode);
+            _Discovered.Add(currentNode);
 
             while (ToDo.Count > 0)
             {
@@ -145,13 +145,13 @@ namespace JJNDungeonGeneration
                     return ReconstructPath(parentMap, start, end);
                 }
 
-                var neighbors = Graph.GetNeighbors(currentNode);
+                var neighbors = _Graph.GetNeighbors(currentNode);
 
                 foreach (Vector3 neighbor in neighbors)
                 {
-                    if (!Discovered.Contains(neighbor))
+                    if (!_Discovered.Contains(neighbor))
                     {
-                        Discovered.Add(neighbor);
+                        _Discovered.Add(neighbor);
                         ToDo.Push(neighbor);
                         parentMap[neighbor] = currentNode;
                     }
@@ -165,8 +165,8 @@ namespace JJNDungeonGeneration
 
         public List<Vector3> Dijkstra(Vector3 start, Vector3 end)
         {
-            //Use this "Discovered" list to see the nodes in the visual debugging used on OnDrawGizmos()
-            Discovered.Clear();
+            //Use this "_Discovered" list to see the nodes in the visual debugging used on OnDrawGizmos()
+            _Discovered.Clear();
 
             Dictionary<Vector3, float> costMap = new();
             Dictionary<Vector3, Vector3> parentMap = new();
@@ -174,7 +174,7 @@ namespace JJNDungeonGeneration
 
             costMap[start] = 0;
             ToDo.Add((start, 0));
-            Discovered.Add(start);
+            _Discovered.Add(start);
 
             while (ToDo.Count > 0)
             {
@@ -188,7 +188,7 @@ namespace JJNDungeonGeneration
                     return ReconstructPath(parentMap, start, end);
                 }
 
-                var neighbors = Graph.GetNeighbors(currentNode);
+                var neighbors = _Graph.GetNeighbors(currentNode);
 
                 foreach (Vector3 neighbor in neighbors)
                 {
@@ -196,7 +196,7 @@ namespace JJNDungeonGeneration
 
                     if (!costMap.ContainsKey(neighbor) || newCost < costMap[neighbor])
                     {
-                        Discovered.Add(neighbor);
+                        _Discovered.Add(neighbor);
 
                         costMap[neighbor] = newCost;
                         parentMap[neighbor] = currentNode;
@@ -212,8 +212,8 @@ namespace JJNDungeonGeneration
 
         List<Vector3> AStar(Vector3 start, Vector3 end)
         {
-            //Use this "Discovered" list to see the nodes in the visual debugging used on OnDrawGizmos()
-            Discovered.Clear();
+            //Use this "_Discovered" list to see the nodes in the visual debugging used on OnDrawGizmos()
+            _Discovered.Clear();
 
             Dictionary<Vector3, float> costMap = new();
             Dictionary<Vector3, Vector3> parentMap = new();
@@ -221,7 +221,7 @@ namespace JJNDungeonGeneration
 
             costMap[start] = 0;
             ToDo.Add((start, 0));
-            Discovered.Add(start);
+            _Discovered.Add(start);
 
             while (ToDo.Count > 0)
             {
@@ -235,7 +235,7 @@ namespace JJNDungeonGeneration
                     return ReconstructPath(parentMap, start, end);
                 }
 
-                var neighbors = Graph.GetNeighbors(currentNode);
+                var neighbors = _Graph.GetNeighbors(currentNode);
 
                 foreach (Vector3 neighbor in neighbors)
                 {
@@ -243,7 +243,7 @@ namespace JJNDungeonGeneration
 
                     if (!costMap.ContainsKey(neighbor) || newCost < costMap[neighbor])
                     {
-                        Discovered.Add(neighbor);
+                        _Discovered.Add(neighbor);
 
                         costMap[neighbor] = newCost;
                         parentMap[neighbor] = currentNode;
@@ -286,14 +286,14 @@ namespace JJNDungeonGeneration
         void OnDrawGizmos()
         {
             Gizmos.color = Color.green;
-            Gizmos.DrawSphere(startNode, .3f);
+            Gizmos.DrawSphere(_startNode, .3f);
 
             Gizmos.color = Color.red;
-            Gizmos.DrawSphere(endNode, .3f);
+            Gizmos.DrawSphere(_endNode, .3f);
 
-            if (Discovered != null)
+            if (_Discovered != null)
             {
-                foreach (var node in Discovered)
+                foreach (var node in _Discovered)
                 {
                     Gizmos.color = Color.red;
                     Gizmos.DrawSphere(node, .3f);

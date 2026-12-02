@@ -8,7 +8,7 @@ namespace JJN.Achievements
     {
         public static SingletonAchievementsController Instance { get; private set; }
 
-        private IAchievementService achievementService;
+        private IAchievementService _achievementService;
 
         [SerializeField]
         private Achievement[] achievements;
@@ -28,8 +28,8 @@ namespace JJN.Achievements
 
         private void Start()
         {
-            achievementService = ServiceLocator.GetService<IAchievementService>();
-            if (achievementService == null)
+            _achievementService = ServiceLocator.GetService<IAchievementService>();
+            if (_achievementService == null)
             {
                 throw new Exception("No achievement display service found.");
             }
@@ -54,7 +54,7 @@ namespace JJN.Achievements
                 {
                     if (!achievement.hasBeenDisplayed)
                     {
-                        achievementService.DisplayAchievement(achievement);
+                        _achievementService.DisplayAchievement(achievement);
                     }
                 }
                 else
@@ -66,8 +66,8 @@ namespace JJN.Achievements
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            achievementService = ServiceLocator.GetService<IAchievementService>();
-            if (achievementService == null)
+            _achievementService = ServiceLocator.GetService<IAchievementService>();
+            if (_achievementService == null)
             {
                 throw new Exception("No achievement display service found.");
             }

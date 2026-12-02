@@ -1,4 +1,4 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
     using System.Collections;
     using System.Collections.Generic;
@@ -6,9 +6,9 @@ namespace JJNDungeonGeneration
 
     public class AddFloors : Generator
     {
-        private NewDungeonGenerator dungeonGen;
-        private TileMapGenerator tileMapGen;
-        private AddWalls addWalls;
+        private NewDungeonGenerator _dungeonGen;
+        private TileMapGenerator _tileMapGen;
+        private AddWalls _addWalls;
 
         [SerializeField]
         private GameObject[] floorPrefabs;
@@ -18,7 +18,7 @@ namespace JJNDungeonGeneration
 
         [SerializeField] private bool UseRecursive;
 
-        private Vector2Int[] Directions =
+        private Vector2Int[] _directions =
         {
         new(-1,-1),
         new(0,-1),
@@ -30,16 +30,16 @@ namespace JJNDungeonGeneration
         new(1,1)
     };
 
-        private int[,] tileMap;
+        private int[,] _tileMap;
 
         private void Start()
         {
-            dungeonGen = GetComponent<NewDungeonGenerator>();
-            tileMapGen = GetComponent<TileMapGenerator>();
-            addWalls = GetComponent<AddWalls>();
+            _dungeonGen = GetComponent<NewDungeonGenerator>();
+            _tileMapGen = GetComponent<TileMapGenerator>();
+            _addWalls = GetComponent<AddWalls>();
 
-            dungeonGen.OnStartGeneration += dungeonGen_OnStartGeneration;
-            addWalls.OnEndGeneration += addWalls_OnEndGeneration;
+            _dungeonGen.OnStartGeneration += dungeonGen_OnStartGeneration;
+            _addWalls.OnEndGeneration += addWalls_OnEndGeneration;
         }
 
         private void dungeonGen_OnStartGeneration()
@@ -52,10 +52,10 @@ namespace JJNDungeonGeneration
 
         private void addWalls_OnEndGeneration()
         {
-            tileMap = tileMapGen.GetTileMap();
+            _tileMap = _tileMapGen.GetTileMap();
 
             DispatchOnStartGenerationEvent();
-            //if (UseRecursive && !(dungeonGen.startRoom.width > 64))
+            //if (UseRecursive && !(_dungeonGen.startRoom.width > 64))
             //{
             //    RecursiveFloodFill();
             //}
@@ -68,7 +68,7 @@ namespace JJNDungeonGeneration
 
         private IEnumerator FloodFill()
         {
-            var StartNode = dungeonGen.doors[0].position;
+            var StartNode = _dungeonGen.doors[0].position;
 
             Queue<Vector2Int> ToDo = new();
             HashSet<Vector2Int> DiscoveredNodes = new();
@@ -84,7 +84,7 @@ namespace JJNDungeonGeneration
 
                 foreach (var neighbor in GetNeighbors(currentNode))
                 {
-                    if (!DiscoveredNodes.Contains(neighbor) && tileMap[neighbor.y, neighbor.x] != 1)
+                    if (!DiscoveredNodes.Contains(neighbor) && _tileMap[neighbor.y, neighbor.x] != 1)
                     {
                         DiscoveredNodes.Add(neighbor);
                         ToDo.Enqueue(neighbor);
@@ -97,12 +97,12 @@ namespace JJNDungeonGeneration
 
         private void RecursiveFloodFill()
         {
-            var StartNode = dungeonGen.doors[0].position;
+            var StartNode = _dungeonGen.doors[0].position;
 
             HashSet<Vector2Int> DiscoveredNodes = new();
             DiscoveredNodes.Add(StartNode);
             FloodFillRecursion(DiscoveredNodes, StartNode);
-            Debug.Log("Discovered nodes count = " + DiscoveredNodes.Count);
+            Debug.Log("_Discovered nodes count = " + DiscoveredNodes.Count);
         }
 
         private void FloodFillRecursion(HashSet<Vector2Int> discovered, Vector2Int node)
@@ -110,7 +110,7 @@ namespace JJNDungeonGeneration
             Instantiate(floorPrefabs[0], new Vector3(node.x + .5f, 0, node.y + .5f), Quaternion.Euler(90, 0, 0), dungeonParent);
             foreach (var neighbor in GetNeighbors(node))
             {
-                if (!discovered.Contains(neighbor) && tileMap[neighbor.y, neighbor.x] != 1)
+                if (!discovered.Contains(neighbor) && _tileMap[neighbor.y, neighbor.x] != 1)
                 {
                     discovered.Add(neighbor);
                     FloodFillRecursion(discovered, neighbor);
@@ -126,7 +126,7 @@ namespace JJNDungeonGeneration
         {
             List<Vector2Int> neighbors = new();
 
-            foreach (var dir in Directions)
+            foreach (var dir in _directions)
             {
                 neighbors.Add(pos + dir);
             }

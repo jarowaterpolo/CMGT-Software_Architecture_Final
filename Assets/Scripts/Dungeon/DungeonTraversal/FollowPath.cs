@@ -1,4 +1,4 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
     using System.Collections;
     using System.Collections.Generic;
@@ -12,7 +12,7 @@ namespace JJNDungeonGeneration
         [SerializeField]
         private float Speed = 5f;
 
-        private bool isMoving = false;
+        private bool _isMoving = false;
 
         private void Start()
         {
@@ -24,7 +24,7 @@ namespace JJNDungeonGeneration
 
         public void GoToDestination(Vector3 destination)
         {
-            if (!isMoving)
+            if (!_isMoving)
             {
                 StartCoroutine(FollowPathCoroutine(pathFinder.CalculatePath(transform.position, destination)));
             }
@@ -37,7 +37,7 @@ namespace JJNDungeonGeneration
                 Debug.Log("No Path found");
                 yield break;
             }
-            isMoving = true;
+            _isMoving = true;
             for (int i = 0; i < path.Count; i++)
             {
                 Vector3 target = path[i];
@@ -50,7 +50,7 @@ namespace JJNDungeonGeneration
 
                 //Debug.Log($"Reached target: {target}");
             }
-            isMoving = false;
+            _isMoving = false;
         }
 
     }

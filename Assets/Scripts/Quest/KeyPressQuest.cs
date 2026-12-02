@@ -7,7 +7,7 @@ namespace JJN.QuestSystem.Quests
     {
         [SerializeField]
         private KeyCode[] keysToPress;
-        private bool[] keysPressedState;
+        private bool[] _keysPressedState;
 
         public override void UpdateCurrentQuestText()
         {
@@ -22,7 +22,7 @@ namespace JJN.QuestSystem.Quests
 
             if (keysToPress != null)
             {
-                keysPressedState = new bool[keysToPress.Length];
+                _keysPressedState = new bool[keysToPress.Length];
             }
         }
 
@@ -34,14 +34,14 @@ namespace JJN.QuestSystem.Quests
             {
                 if (Input.GetKeyDown(keysToPress[i]))
                 {
-                    keysPressedState[i] = true;
+                    _keysPressedState[i] = true;
                 }
             }
 
             bool allKeysPressed = true;
-            for (int i = 0; i < keysPressedState.Length; i++) 
+            for (int i = 0; i < _keysPressedState.Length; i++) 
             { 
-                if (!keysPressedState[i])
+                if (!_keysPressedState[i])
                 {
                     allKeysPressed = false;
                     break;

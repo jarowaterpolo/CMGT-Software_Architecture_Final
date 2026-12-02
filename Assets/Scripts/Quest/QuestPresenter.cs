@@ -8,7 +8,7 @@ namespace JJN.QuestSystem
     {
         [SerializeField]
         private TMP_Text questText;
-        private string currentQuestText;
+        private string _currentQuestText;
 
         private void Awake()
         {
@@ -20,12 +20,12 @@ namespace JJN.QuestSystem
         {
             QuestEventData questEventData = (QuestEventData)eventData;
 
-            if (questEventData.currentQuest.questText != currentQuestText)
+            if (questEventData.currentQuest.questText != _currentQuestText)
             {
                 //Debug.Log($"event quest text = {questEventData.currentQuest.questText}");
-                currentQuestText = questEventData.currentQuest.questText;
-                //Debug.Log($"current quest is: {currentQuestText}");
-                questText.text = currentQuestText;
+                _currentQuestText = questEventData.currentQuest.questText;
+                //Debug.Log($"current quest is: {_currentQuestText}");
+                questText.text = _currentQuestText;
             }
         }
 

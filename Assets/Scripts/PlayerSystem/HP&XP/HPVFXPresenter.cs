@@ -12,7 +12,7 @@ namespace JJN.PlayerSystem.Presenters
         private PlayerHP hp;
 
         private Image _hurtEffect;
-        private int lastSavedHP;
+        private int _lastSavedHP;
 
         private void Start()
         {
@@ -21,7 +21,7 @@ namespace JJN.PlayerSystem.Presenters
                 _hurtEffect = GetComponent<Image>();
             }
             _hurtEffect.enabled = false;
-            lastSavedHP = hp.HP_value;
+            _lastSavedHP = hp.HP_value;
         }
         void CheckHPUpdate(int num)
         {
@@ -30,13 +30,13 @@ namespace JJN.PlayerSystem.Presenters
                 _hurtEffect = GetComponent<Image>();
             }
 
-            if (hp.HP_value < lastSavedHP)
+            if (hp.HP_value < _lastSavedHP)
             {
                 _hurtEffect.enabled = true;
                 StopAllCoroutines();
                 StartCoroutine(DisableHurtEffect());
             }
-            lastSavedHP = hp.HP_value;
+            _lastSavedHP = hp.HP_value;
         }
         IEnumerator DisableHurtEffect()
         {
@@ -56,7 +56,7 @@ namespace JJN.PlayerSystem.Presenters
             else
             {
                 _hurtEffect.enabled = false;
-                lastSavedHP = hp.HP_value;
+                _lastSavedHP = hp.HP_value;
             }
         }
 

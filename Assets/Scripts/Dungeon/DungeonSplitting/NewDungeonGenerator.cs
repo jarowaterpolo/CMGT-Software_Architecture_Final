@@ -4,7 +4,7 @@
     using UnityEngine;
     using UnityEngine.UIElements;
 
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
 
     public class NewDungeonGenerator : Generator
@@ -12,7 +12,7 @@ namespace JJNDungeonGeneration
         public RectInt startRoom;
         [SerializeField] private Transform Player;
 
-        private List<RectInt> toDoRooms = new();
+        private List<RectInt> _toDoRooms = new();
         [HideInInspector]
         public List<RectInt> doneRooms = new();
         [HideInInspector]
@@ -20,7 +20,7 @@ namespace JJNDungeonGeneration
         [HideInInspector]
         public List<RectInt> doors = new();
 
-        private RectInt currentRoom;
+        private RectInt _currentRoom;
 
         public RectInt minRoomSize = new RectInt(0, 0, 8, 8);
 
@@ -38,16 +38,15 @@ namespace JJNDungeonGeneration
         public int Seed;
         public bool useRandomSeed;
 
-        private SearchDungeon searchDungeon;
+        private SearchDungeon _searchDungeon;
 
-
-        private DungeonCam cameraScript;
+        private DungeonCam _cameraScript;
 
         public void Start()
         {
-            cameraScript = GetComponent<DungeonCam>();
+            _cameraScript = GetComponent<DungeonCam>();
 
-            searchDungeon = GetComponent<SearchDungeon>();
+            _searchDungeon = GetComponent<SearchDungeon>();
         }
 
         void Update()
@@ -57,9 +56,9 @@ namespace JJNDungeonGeneration
         public void SplitRandom()
         {
             int random;
-            RectInt newRoom = toDoRooms[roomIndex];
-            toDoRooms.Remove(toDoRooms[roomIndex]);
-            currentRoom = newRoom;
+            RectInt newRoom = _toDoRooms[roomIndex];
+            _toDoRooms.Remove(_toDoRooms[roomIndex]);
+            _currentRoom = newRoom;
 
             if (newRoom.width <= minRoomSize.width * 2 && newRoom.height <= minRoomSize.height * 2)
             {
@@ -77,28 +76,28 @@ namespace JJNDungeonGeneration
                     random = Random.Range(minRoomSize.height, newRoom.height - minRoomSize.height);
                     newRoom.height = random;
 
-                    toDoRooms.Add(newRoom);
+                    _toDoRooms.Add(newRoom);
 
-                    newRoom.height = currentRoom.height - random + 1;
+                    newRoom.height = _currentRoom.height - random + 1;
                     newRoom.y = newRoom.y + random - 1;
 
-                    toDoRooms.Add(newRoom);
+                    _toDoRooms.Add(newRoom);
                 }
                 else
                 {
                     random = Random.Range(minRoomSize.width, newRoom.width - minRoomSize.width);
                     newRoom.width = random;
 
-                    toDoRooms.Add(newRoom);
+                    _toDoRooms.Add(newRoom);
 
-                    newRoom.width = currentRoom.width - random + 1;
+                    newRoom.width = _currentRoom.width - random + 1;
                     newRoom.x = newRoom.x + random - 1;
 
-                    toDoRooms.Add(newRoom);
+                    _toDoRooms.Add(newRoom);
                     splitHorizontally = false;
                 }
             }
-            //currentRoom = new RectInt();
+            //_currentRoom = new RectInt();
         }
         public void LoadDungeon()
         {
@@ -109,7 +108,7 @@ namespace JJNDungeonGeneration
         public IEnumerator GenerateDungeon()
         {
             yield return null;
-            cameraScript.UpdateCam();
+            _cameraScript.UpdateCam();
 
             if (useRandomSeed)
             {
@@ -124,7 +123,7 @@ namespace JJNDungeonGeneration
             Random.InitState(Seed);
             //Debug.Log("Current Seed in use = " + Seed);
 
-            toDoRooms.Clear();
+            _toDoRooms.Clear();
             doneRooms.Clear();
             Overlaps.Clear();
             doors.Clear();
@@ -132,10 +131,10 @@ namespace JJNDungeonGeneration
             //Main --- Generator script testing
             DispatchOnStartGenerationEvent();
 
-            toDoRooms.Add(startRoom);
+            _toDoRooms.Add(startRoom);
 
             //O(log(n))
-            while (toDoRooms.Count > 0)
+            while (_toDoRooms.Count > 0)
             {
                 if (waitingType != WaitingType.Instant) yield return CustomWait(waitingType, splitDelay);
                 SplitRandom();
@@ -150,7 +149,7 @@ namespace JJNDungeonGeneration
                 PlaceDoors(i);
             }
 
-            currentRoom = new();
+            _currentRoom = new();
 
             SetPlayerPos();
 
@@ -173,7 +172,7 @@ namespace JJNDungeonGeneration
         public void GetOverlaps(int i, int j)
         {
             var OverlapedSpace = AlgorithmsUtils.Intersect(doneRooms[i], doneRooms[j]);
-            currentRoom = OverlapedSpace;
+            _currentRoom = OverlapedSpace;
 
             if (OverlapedSpace.width >= 5 * doorSize || OverlapedSpace.height >= 5 * doorSize)
             {
@@ -198,7 +197,7 @@ namespace JJNDungeonGeneration
                 overlap.height = 1 * doorSize;
             }
 
-            currentRoom = overlap;
+            _currentRoom = overlap;
             doors.Add(overlap);
         }
 
@@ -221,9 +220,9 @@ namespace JJNDungeonGeneration
             }
 
             //Drawing Not Done Rooms
-            for (int i = 0; i < toDoRooms.Count; i++)
+            for (int i = 0; i < _toDoRooms.Count; i++)
             {
-                AlgorithmsUtils.DebugRectInt(toDoRooms[i], colors[1]);
+                AlgorithmsUtils.DebugRectInt(_toDoRooms[i], colors[1]);
             }
 
             if (showOverlaps)
@@ -244,7 +243,7 @@ namespace JJNDungeonGeneration
             }
 
             //Drawing Current Room
-            AlgorithmsUtils.DebugRectInt(currentRoom, colors[2], 0, false, dungeonDrawHeight);
+            AlgorithmsUtils.DebugRectInt(_currentRoom, colors[2], 0, false, dungeonDrawHeight);
         }
     }
 }

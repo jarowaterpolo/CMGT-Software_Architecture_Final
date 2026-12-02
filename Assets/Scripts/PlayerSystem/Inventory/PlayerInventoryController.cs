@@ -1,6 +1,4 @@
-using JJN.FSM;
 using JJN.PlayerSystem.Inventory;
-using JJN.ScriptableObjects;
 using UnityEngine;
 using UnityEngine.Events;
 

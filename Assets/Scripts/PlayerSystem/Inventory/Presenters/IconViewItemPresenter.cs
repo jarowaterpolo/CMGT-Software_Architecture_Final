@@ -12,8 +12,8 @@ namespace JJN.PlayerSystem.Inventory
     {
         public Image icon;
         public TMP_Text itemCounter;
-        private Item currentItem;
-        private int currentItemCount;
+        private Item _currentItem;
+        private int _currentItemCount;
 
         public override void PresentItem(Item item, int itemCount)
         {
@@ -23,10 +23,10 @@ namespace JJN.PlayerSystem.Inventory
             gridImage.sprite = item.itemIcon;
             if (itemCounter != null && item is SpecialItem specialItem && specialItem.isStackable)
             {
-                currentItemCount = itemCount;
+                _currentItemCount = itemCount;
                 itemCounter.text = "x" + itemCount.ToString();
             }
-            currentItem = item;
+            _currentItem = item;
         }
 
         public void DisplayItemInfo()
@@ -34,9 +34,9 @@ namespace JJN.PlayerSystem.Inventory
             //todo: display the item info by modifying ItemInfoDisplayer.itemInfo
             //var itemInfoDisplayer = GetComponent<ItemInfoDisplayer>();
             //itemInfoDisplayer;
-            ItemInfoDisplayer.itemInfo = $"{currentItem.ItemName} \n";
+            ItemInfoDisplayer.itemInfo = $"{_currentItem.ItemName} \n";
 
-            if (currentItem is Weapon weapon && weapon.Attack > 0)
+            if (_currentItem is Weapon weapon && weapon.Attack > 0)
             {
                 ItemInfoDisplayer.itemInfo += $"{weapon.Attack} Attack \n";
                 if (weapon.CritChance > 0)
@@ -45,11 +45,11 @@ namespace JJN.PlayerSystem.Inventory
                     ItemInfoDisplayer.itemInfo += $"{weapon.CritDamageMult}x Crit damage \n";
                 }
             }
-            if (currentItem is Shield shield && shield.Defense > 0)
+            if (_currentItem is Shield shield && shield.Defense > 0)
             {
                 ItemInfoDisplayer.itemInfo += $"{shield.Defense} Defense \n";
             }
-            if (currentItem is SpecialItem specialItem && specialItem.isStackable && currentItemCount > 1)
+            if (_currentItem is SpecialItem specialItem && specialItem.isStackable && _currentItemCount > 1)
             {
                 if (specialItem.ItemName.Contains("Potion"))
                 {
@@ -59,7 +59,7 @@ namespace JJN.PlayerSystem.Inventory
                 {
                     ItemInfoDisplayer.itemInfo += $"this will do something with a value of {specialItem.SpecialItemValue}\n";
                 }
-                ItemInfoDisplayer.itemInfo += $"you have {currentItemCount} of them\n";
+                ItemInfoDisplayer.itemInfo += $"you have {_currentItemCount} of them\n";
             }
         }
 

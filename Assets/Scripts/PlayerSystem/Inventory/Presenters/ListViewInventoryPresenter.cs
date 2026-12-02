@@ -17,7 +17,7 @@ namespace JJN.PlayerSystem.Inventory
         [SerializeField]
         private ItemPresenter itemPresenterPrefab;
 
-        // Parent transform under which item UI elements will be instantiated.
+        // Parent _transform under which item UI elements will be instantiated.
         public Transform listParent;
 
         // UI text element that displays the name of the current sorting strategy.

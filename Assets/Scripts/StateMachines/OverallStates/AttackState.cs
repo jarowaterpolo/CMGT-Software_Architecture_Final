@@ -7,7 +7,7 @@ namespace JJN.FSM
     public class AttackState : State
     {
         private Transform _transform;
-        private float attackStartTime;
+        private float _attackStartTime;
         public AttackState(Transform transform, Blackboard pBlackboard)
         {
             _transform = transform;
@@ -16,13 +16,13 @@ namespace JJN.FSM
         public override void Enter()
         {
             base.Enter();
-            attackStartTime = Time.time;
+            _attackStartTime = Time.time;
             EventBus<AttackEventData>.Publish(new AttackEventData(blackboard.weapon, _transform.gameObject));
             //Debug.Log($"{_transform.gameObject.name} is attacking {blackboard.targetTransform.gameObject.name}");
         }
         public bool FinishedAttacking()
         {
-            return Time.time > attackStartTime + blackboard.attackDelay;
+            return Time.time > _attackStartTime + blackboard.attackDelay;
         }
     }
 }

@@ -1,16 +1,12 @@
-using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Audio;
-using UnityEngine.Events;
-using UnityEngine.Tilemaps;
 
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
     public class ItemContainerGeneration : Generator
     {
-        private NewDungeonGenerator dungeonGen;
-        private AddFloors addFloors;
+        private NewDungeonGenerator _dungeonGen;
+        private AddFloors _addFloors;
 
         [SerializeField]
         private Transform itemContainersParent;
@@ -19,11 +15,11 @@ namespace JJNDungeonGeneration
 
         private void Start()
         {
-            dungeonGen = GetComponent<NewDungeonGenerator>();
-            addFloors = GetComponent<AddFloors>();
+            _dungeonGen = GetComponent<NewDungeonGenerator>();
+            _addFloors = GetComponent<AddFloors>();
 
-            dungeonGen.OnStartGeneration += dungeonGen_OnStartGeneration;
-            addFloors.OnEndGeneration += addFloors_OnEndGeneration;
+            _dungeonGen.OnStartGeneration += dungeonGen_OnStartGeneration;
+            _addFloors.OnEndGeneration += addFloors_OnEndGeneration;
         }
 
         private void dungeonGen_OnStartGeneration()
@@ -46,7 +42,7 @@ namespace JJNDungeonGeneration
             var randomNum = 0;
             var itemContainerSpawnPos = new Vector3(0, 1, 0);
             var randomItemContainer = itemContainers[UnityEngine.Random.Range(0, itemContainers.Length)];
-            foreach (var room in dungeonGen.doneRooms)
+            foreach (var room in _dungeonGen.doneRooms)
             {
                 randomNum = UnityEngine.Random.Range(0, 100);
                 if (randomNum < 33)

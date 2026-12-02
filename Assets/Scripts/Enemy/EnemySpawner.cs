@@ -23,8 +23,8 @@ namespace JJN.Enemy
         private NewDungeonGenerator _dungeonGen;
         private List<RectInt> _doneRooms = new();
 
-        private int enemiesAlive;
-        private bool bossSpawned;
+        private int _enemiesAlive;
+        private bool _bossSpawned;
 
 
         void Start()
@@ -44,7 +44,7 @@ namespace JJN.Enemy
 
         private IEnumerator SpawnEnemies()
         {
-            while (!PlayerDeathController.IsDead && enemiesAlive < maxEnemyCount)
+            while (!PlayerDeathController.IsDead && _enemiesAlive < maxEnemyCount)
             {
                 yield return new WaitForSeconds(spawnDelay);
                 var randomRoom = _doneRooms[Random.Range(1, _doneRooms.Count)];
@@ -59,7 +59,7 @@ namespace JJN.Enemy
                 int randomNumber;
                 GameObject enemyPrefab;
 
-                if (!bossSpawned)
+                if (!_bossSpawned)
                 {
                     randomNumber = Random.Range(0, enemyPrefabLength + 1);
                 }
@@ -71,7 +71,7 @@ namespace JJN.Enemy
                 if (randomNumber >= enemyPrefabLength)
                 {
                     enemyPrefab = stages[stage.value].bossPrefab;
-                    bossSpawned = true;
+                    _bossSpawned = true;
                 }
                 else
                 {
@@ -79,14 +79,14 @@ namespace JJN.Enemy
                 }
 
                 Instantiate(enemyPrefab, spawnPos, Quaternion.identity, enemyParent);
-                enemiesAlive++;
+                _enemiesAlive++;
             }
             yield return null;
             StartCoroutine(SpawnEnemies());
         }
         void changeEnemyAliveCount(EventData eventData)
         {
-            enemiesAlive--;
+            _enemiesAlive--;
         }
 
         void IncreaseStage(EventData eventData)

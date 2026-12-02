@@ -1,4 +1,4 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
     using System;
     using System.Collections;
@@ -6,8 +6,8 @@ namespace JJNDungeonGeneration
     using UnityEngine;
     public class AddWalls : Generator
     {
-        private NewDungeonGenerator dungeonGen;
-        private TileMapGenerator tileMapGen;
+        private NewDungeonGenerator _dungeonGen;
+        private TileMapGenerator _tileMapGen;
 
         [SerializeField]
         private GameObject[] wallPrefabs;
@@ -15,24 +15,24 @@ namespace JJNDungeonGeneration
         [SerializeField]
         private Transform dungeonParent;
 
-        private int bottomRight;
-        private int topRight;
-        private int topLeft;
-        private int bottomLeft;
+        private int _bottomRight;
+        private int _topRight;
+        private int _topLeft;
+        private int _bottomLeft;
 
-        private RectInt currentLocation;
+        private RectInt _currentLocation;
 
-        private int[,] tileMap;
+        private int[,] _tileMap;
 
-        private List<CombineInstance> combineInstances = new List<CombineInstance>();
+        private List<CombineInstance> _combineInstances = new List<CombineInstance>();
 
         private void Start()
         {
-            dungeonGen = GetComponent<NewDungeonGenerator>();
-            tileMapGen = GetComponent<TileMapGenerator>();
+            _dungeonGen = GetComponent<NewDungeonGenerator>();
+            _tileMapGen = GetComponent<TileMapGenerator>();
 
-            tileMapGen.OnEndGeneration += tileMapGen_OnEndGeneration;
-            dungeonGen.OnStartGeneration += dungeonGen_OnStartGeneration;
+            _tileMapGen.OnEndGeneration += tileMapGen_OnEndGeneration;
+            _dungeonGen.OnStartGeneration += dungeonGen_OnStartGeneration;
 
             if (dungeonParent != null)
             {
@@ -43,7 +43,7 @@ namespace JJNDungeonGeneration
 
         private void Update()
         {
-            AlgorithmsUtils.DebugRectInt(currentLocation, Color.blue);
+            AlgorithmsUtils.DebugRectInt(_currentLocation, Color.blue);
         }
 
         private void dungeonGen_OnStartGeneration()
@@ -53,7 +53,7 @@ namespace JJNDungeonGeneration
                 Destroy(child.gameObject);
             }
 
-            combineInstances.Clear();
+            _combineInstances.Clear();
             if (dungeonParent.TryGetComponent<MeshCollider>(out var collider))
             {
                 collider.sharedMesh = null;
@@ -61,7 +61,7 @@ namespace JJNDungeonGeneration
         }
         private void tileMapGen_OnEndGeneration()
         {
-            tileMap = tileMapGen.GetTileMap();
+            _tileMap = _tileMapGen.GetTileMap();
             StartCoroutine(MarchSquares());
         }
 
@@ -69,8 +69,8 @@ namespace JJNDungeonGeneration
         {
             DispatchOnStartGenerationEvent();
 
-            int rows = tileMap.GetLength(0);
-            int cols = tileMap.GetLength(1);
+            int rows = _tileMap.GetLength(0);
+            int cols = _tileMap.GetLength(1);
             int index = 0;
             var value = 0;
 
@@ -78,13 +78,13 @@ namespace JJNDungeonGeneration
             {
                 for (int j = 0; j < cols - 1; j++)
                 {
-                    currentLocation = new(j, i, 2, 2);
-                    bottomRight = tileMap[i, j + 1];
-                    topRight = tileMap[i + 1, j + 1];
-                    topLeft = tileMap[i + 1, j];
-                    bottomLeft = tileMap[i, j];
+                    _currentLocation = new(j, i, 2, 2);
+                    _bottomRight = _tileMap[i, j + 1];
+                    _topRight = _tileMap[i + 1, j + 1];
+                    _topLeft = _tileMap[i + 1, j];
+                    _bottomLeft = _tileMap[i, j];
 
-                    value = (1 * bottomRight + 2 * topRight + 4 * topLeft + 8 * bottomLeft);
+                    value = (1 * _bottomRight + 2 * _topRight + 4 * _topLeft + 8 * _bottomLeft);
 
                     SpawnWall(value, new(i + 1, j + 1));
 
@@ -93,13 +93,13 @@ namespace JJNDungeonGeneration
                 }
             }
             GenerateCombinedCollider();
-            currentLocation = new();
+            _currentLocation = new();
             DispatchOnEndGenerationEvent();
         }
 
         private void GenerateCombinedCollider()
         {
-            if (combineInstances.Count == 0)
+            if (_combineInstances.Count == 0)
             {
                 Debug.LogWarning("Cannot combine colliders: No wall meshes were recorded! Check if prefabs have MeshFilters.");
                 return;
@@ -109,15 +109,15 @@ namespace JJNDungeonGeneration
             combinedMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
 
             // FIX: Combine meshes using the local coordinate space of the parent
-            combinedMesh.CombineMeshes(combineInstances.ToArray(), true, true, false);
+            combinedMesh.CombineMeshes(_combineInstances.ToArray(), true, true, false);
 
             if (dungeonParent.TryGetComponent<MeshCollider>(out var meshCollider))
             {
                 meshCollider.sharedMesh = combinedMesh;
-                Debug.Log($"Successfully built combined wall collider with {combineInstances.Count} sub-meshes!");
+                Debug.Log($"Successfully built combined wall collider with {_combineInstances.Count} sub-meshes!");
             }
 
-            combineInstances.Clear();
+            _combineInstances.Clear();
         }
 
         private void SpawnWall(int value, Vector2Int pos)
@@ -139,7 +139,7 @@ namespace JJNDungeonGeneration
                         // FIX: Matrix tracking relative to the dungeonParent instead of general world space
                         transform = dungeonParent.worldToLocalMatrix * filter.transform.localToWorldMatrix
                     };
-                    combineInstances.Add(combine);
+                    _combineInstances.Add(combine);
                 }
             }
 

@@ -41,7 +41,7 @@ namespace JJN.PlayerSystem.Inventory
             if (item is Weapon weapon)
             {
                 //Debug.Log($"Weapon Presented called {weapon.ItemName}");
-                //Debug.Log($"weapon transform = {weaponTransform}");
+                //Debug.Log($"weapon _transform = {weaponTransform}");
                 weaponObject = Instantiate(item.itemModel, weaponTransform.position, weaponTransform.rotation, weaponTransform);
                 weaponObject.transform.localRotation = Quaternion.identity;
             }

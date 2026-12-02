@@ -6,7 +6,7 @@ namespace PlayerSystem.Animation
     {
         [SerializeField]
         private string stateName = "Attack";
-        private GameObject caster = null;
+        private GameObject _caster = null;
         private Animator _animator;
         private void Start()
         {
@@ -17,7 +17,7 @@ namespace PlayerSystem.Animation
             {
                 if (current.CompareTag("Player") || current.CompareTag("Enemy"))
                 {
-                    caster = current.gameObject;
+                    _caster = current.gameObject;
                     break;
                 }
                 current = current.parent;
@@ -27,7 +27,7 @@ namespace PlayerSystem.Animation
         void PlayAttackAnimation(EventData eventData)
         {
             AttackEventData attackEventData = (AttackEventData)eventData;
-            if (attackEventData.weaponUser == caster)
+            if (attackEventData.weaponUser == _caster)
             {
                 _animator.Play(stateName);
             }

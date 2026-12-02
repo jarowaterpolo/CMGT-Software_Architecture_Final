@@ -1,4 +1,4 @@
-namespace JJNDungeonGeneration
+namespace JJN.DungeonGeneration
 {
     using System.Collections;
     using System.Linq;
@@ -6,19 +6,19 @@ namespace JJNDungeonGeneration
 
     public class DeleteDoors : Generator
     {
-        private NewDungeonGenerator dungeonGen;
-        private GraphGenerator graphGen;
-        private SearchDungeon searchDungeon;
-        private DeleteRooms deleteRooms;
+        private NewDungeonGenerator _dungeonGen;
+        private GraphGenerator _graphGen;
+        private SearchDungeon _searchDungeon;
+        private DeleteRooms _deleteRooms;
 
         private void Start()
         {
-            dungeonGen = GetComponent<NewDungeonGenerator>();
-            graphGen = GetComponent<GraphGenerator>();
-            searchDungeon = GetComponent<SearchDungeon>();
-            deleteRooms = GetComponent<DeleteRooms>();
+            _dungeonGen = GetComponent<NewDungeonGenerator>();
+            _graphGen = GetComponent<GraphGenerator>();
+            _searchDungeon = GetComponent<SearchDungeon>();
+            _deleteRooms = GetComponent<DeleteRooms>();
 
-            deleteRooms.OnEndGeneration += deleteRoomsOnEndGeneration;
+            _deleteRooms.OnEndGeneration += deleteRoomsOnEndGeneration;
         }
 
         private void deleteRoomsOnEndGeneration()
@@ -38,22 +38,22 @@ namespace JJNDungeonGeneration
 
         IEnumerator NewDoorDeletion()
         {
-            foreach (var door in dungeonGen.doors.ToList())
+            foreach (var door in _dungeonGen.doors.ToList())
             {
                 Vector3 doorMiddle = new(door.x + door.width / 2f, 0, door.y + door.height / 2f);
 
-                if (!searchDungeon.Adjacents.ContainsKey(doorMiddle))
+                if (!_searchDungeon.Adjacents.ContainsKey(doorMiddle))
                 {
                     //Debug.Log($"removed door {door}");
-                    dungeonGen.doors.Remove(door);
+                    _dungeonGen.doors.Remove(door);
                 }
 
                 //if (waitingType != WaitingType.Instant) yield return CustomWait(waitingType, splitDelay);
 
             }
 
-            yield return graphGen.ReBuildGraph();
-            yield return searchDungeon.Search();
+            yield return _graphGen.ReBuildGraph();
+            yield return _searchDungeon.Search();
             if (waitingType != WaitingType.Instant) yield return CustomWait(waitingType, splitDelay);
         }
     }

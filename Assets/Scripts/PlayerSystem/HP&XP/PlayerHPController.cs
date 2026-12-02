@@ -22,7 +22,7 @@ namespace JJN.PlayerSystem.Values
             AttackEventData attackEventData = (AttackEventData)eventData;
             if (attackEventData.weaponUser.CompareTag("Enemy"))
             {
-                //Debug.Log($"enemy is trying to attack the player the dist is {Vector3.Distance(transform.position, attackEventData.weaponUser.transform.position)} and the range of the weapon is {attackEventData._weaponData.Range}");
+                //Debug.Log($"enemy is trying to attack the player the dist is {Vector3.Distance(_transform.position, attackEventData.weaponUser._transform.position)} and the range of the weapon is {attackEventData._weaponData.Range}");
                 if (Vector3.Distance(transform.position, attackEventData.weaponUser.transform.position) < attackEventData.weaponData.Range)
                 {
                     //Debug.Log($"player got hit by {attackEventData.weaponUser.name} with an {attackEventData._weaponData.ItemName}");

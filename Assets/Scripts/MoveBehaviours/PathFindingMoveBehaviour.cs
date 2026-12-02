@@ -2,7 +2,6 @@ using JJN.PathFinding;
 using JJNDungeonGeneration;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace PlayerSystem.Movement
@@ -16,8 +15,8 @@ namespace PlayerSystem.Movement
     }
     public class PathFindingMoveBehaviour : MoveBehaviour
     {
-        private Vector3 startNode;
-        private Vector3 endNode;
+        private Vector3 _startNode;
+        private Vector3 _endNode;
 
         public List<Vector3> Path = new List<Vector3>();
 
@@ -79,8 +78,8 @@ namespace PlayerSystem.Movement
         {
             Debug.Log($"go from {from} to {to}");
 
-            startNode = GetClosestNodeToPosition(from);
-            endNode = GetClosestNodeToPosition(to);
+            _startNode = GetClosestNodeToPosition(from);
+            _endNode = GetClosestNodeToPosition(to);
 
             List<Vector3> shortestPath = new List<Vector3>();
 
@@ -89,16 +88,16 @@ namespace PlayerSystem.Movement
             switch (algorithm)
             {
                 case Algorithms.BFS:
-                    shortestPath = currentPathFindingAlgorithm.BFS(startNode, endNode);
+                    shortestPath = currentPathFindingAlgorithm.BFS(_startNode, _endNode);
                     break;
                 case Algorithms.DFS:
-                    shortestPath = currentPathFindingAlgorithm.DFS(startNode, endNode);
+                    shortestPath = currentPathFindingAlgorithm.DFS(_startNode, _endNode);
                     break;
                 case Algorithms.Dijkstra:
-                    shortestPath = currentPathFindingAlgorithm.Dijkstra(startNode, endNode);
+                    shortestPath = currentPathFindingAlgorithm.Dijkstra(_startNode, _endNode);
                     break;
                 case Algorithms.AStar:
-                    shortestPath = currentPathFindingAlgorithm.AStar(startNode, endNode);
+                    shortestPath = currentPathFindingAlgorithm.AStar(_startNode, _endNode);
                     break;
             }
 

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76bcefc6ba9ca2949a2db51119ab36bd, type: 3}
+  m_Name: LegendaryJJNShield
+  m_EditorClassIdentifier: Assembly-CSharp::JJN.PlayerSystem.Inventory.ShieldData
+  id: legendary_jjn_shield
+  itemName: Legendary JJN Shield
+  itemIcon: {fileID: 21300000, guid: 12eb849ac93d5d848ac7901c3f2cf8a4, type: 3}
+  itemModel: {fileID: 812930611790430416, guid: c5650aaba73e6f64ab9b7da945f3a12a, type: 3}
+  defense: 5

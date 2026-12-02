@@ -1,15 +1,30 @@
 using System;
-using System.Text.RegularExpressions;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace JJN.Achievements
 {
-    public class PlayerAchievementsController : MonoBehaviour
+    public class SingletonAchievementsController : MonoBehaviour
     {
+        public static SingletonAchievementsController Instance { get; private set; }
+
         private IAchievementService achievementService;
 
         [SerializeField]
         private Achievement[] achievements;
+
+        private void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+                DontDestroyOnLoad(gameObject);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+        }
 
         private void Start()
         {
@@ -47,6 +62,29 @@ namespace JJN.Achievements
                     achievement.Evaluate();
                 }
             }
+        }
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            achievementService = ServiceLocator.GetService<IAchievementService>();
+            if (achievementService == null)
+            {
+                throw new Exception("No achievement display service found.");
+            }
+        }
+
+        private void OnEnable()
+        {
+            if (Instance != this) return;
+
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        private void OnDisable()
+        {
+            if (Instance != this) return;
+
+            SceneManager.sceneLoaded -= OnSceneLoaded;
         }
     }
 }

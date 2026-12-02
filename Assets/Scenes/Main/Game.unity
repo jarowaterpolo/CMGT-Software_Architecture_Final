@@ -1427,6 +1427,58 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bb5c5fa32037b648b616e42069fbd0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.Inventory.ListViewInventoryPresenter
+--- !u!1 &1561887733
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1561887735}
+  - component: {fileID: 1561887734}
+  m_Layer: 0
+  m_Name: AchievementController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1561887734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561887733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c710dc9ec6b63ae44b485b8b60bca260, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JJN.Achievements.PlayerAchievementsController
+  achievements:
+  - {fileID: 11400000, guid: bacf51f8d86971943a7dc78512c618e6, type: 2}
+  - {fileID: 11400000, guid: dbdcd7cc63200174db47a7eee1bb67ee, type: 2}
+  - {fileID: 11400000, guid: eeb952d9af2803f468b5c31b3c5ed5eb, type: 2}
+  - {fileID: 11400000, guid: 72e67074880a2d14687e9c9b3db71e69, type: 2}
+  - {fileID: 11400000, guid: c9f6cdccf832b4145b058db6e3635658, type: 2}
+  - {fileID: 11400000, guid: c89f2b57c2a6a5646b8ed7198e5f7b13, type: 2}
+  - {fileID: 11400000, guid: 1b18b68083c5b1e4b906eb80663c18e9, type: 2}
+--- !u!4 &1561887735
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561887733}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1584467715
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1575,9 +1627,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 465982432517273028, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1590851116}
-    - targetCorrespondingSourceObject: {fileID: 465982432517273028, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1590851124}
   m_SourcePrefab: {fileID: 100100000, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
 --- !u!4 &1590851101 stripped
 Transform:
@@ -1618,21 +1667,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d04327e56952e445a34a328edbb8e30, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JJN.FSM.PlayerDeathController
---- !u!114 &1590851124
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 920897790}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c710dc9ec6b63ae44b485b8b60bca260, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JJN.Achievements.PlayerAchievementsController
-  achievements:
-  - {fileID: 11400000, guid: bacf51f8d86971943a7dc78512c618e6, type: 2}
-  - {fileID: 11400000, guid: dbdcd7cc63200174db47a7eee1bb67ee, type: 2}
 --- !u!1 &1623800470
 GameObject:
   m_ObjectHideFlags: 0
@@ -2355,5 +2389,6 @@ SceneRoots:
   - {fileID: 49807563}
   - {fileID: 186125773}
   - {fileID: 640670878}
+  - {fileID: 1561887735}
   - {fileID: 652494992}
   - {fileID: 344605168}

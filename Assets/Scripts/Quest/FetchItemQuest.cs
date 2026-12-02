@@ -8,7 +8,7 @@ namespace JJN.QuestSystem.Quests
     {
         [SerializeField]
         private ItemData itemToFetch;
-        private bool itemFetched;
+        private bool _itemFetched;
         public override void UpdateCurrentQuestText()
         {
             if (questText == QuestName) return;
@@ -17,13 +17,15 @@ namespace JJN.QuestSystem.Quests
         public override void Register()
         {
             base.Register();
-            itemFetched = false;
+            _itemFetched = false;
             DroppedItem.onPickupItem += CheckItem;
+            ItemContainer.onGetItem += CheckItem;
             UpdateCurrentQuestText();
         }
         public override void Unregister()
         {
             DroppedItem.onPickupItem -= CheckItem;
+            ItemContainer.onGetItem -= CheckItem;
         }
         public override void Initialize()
         {
@@ -37,7 +39,7 @@ namespace JJN.QuestSystem.Quests
         {
             if (IsComplete) return;
 
-            if (itemFetched)
+            if (_itemFetched)
             {
                 CompleteQuest();
                 Unregister();
@@ -48,7 +50,7 @@ namespace JJN.QuestSystem.Quests
         {
             if (itemToFetch.id == item.Id)
             {
-                itemFetched = true;
+                _itemFetched = true;
             }
         }
 

@@ -51,11 +51,8 @@ namespace PlayerSystem.Values
 
                 if (currentLevel.value > xpNeededForEachLevel.Length)
                 {
-                    if (currentLevel.value > xpNeededForEachLevel.Length)
-                    {
                         OnXPChange?.Invoke(1, 1);
                         break;
-                    }
                 }
                 else
                 {
@@ -82,7 +79,14 @@ namespace PlayerSystem.Values
 
         private void OnEnable()
         {
-            OnXPChange?.Invoke(currentXP.value, xpNeededForEachLevel[currentLevel.value - 1]);
+            if (currentLevel.value > xpNeededForEachLevel.Length)
+            {
+                OnXPChange?.Invoke(1, 1);
+            }
+            else
+            {
+                OnXPChange?.Invoke(currentXP.value, xpNeededForEachLevel[currentLevel.value - 1]);
+            }
             EventBus<EnemyDieEventData>.OnEventPublished += OnEnemyKilled;
             EventBus<QuestEventData>.OnEventPublished += OnQuestComplete;
             PlayerDeathController.OnPlayerReset += ResetXPAndLevel;
@@ -98,7 +102,14 @@ namespace PlayerSystem.Values
 
         void UpdateXpPresenters()
         {
-            OnXPChange?.Invoke(currentXP.value, xpNeededForEachLevel[currentLevel.value - 1]);
+            if (currentLevel.value > xpNeededForEachLevel.Length)
+            {
+                OnXPChange?.Invoke(1, 1);
+            }
+            else
+            {
+                OnXPChange?.Invoke(currentXP.value, xpNeededForEachLevel[currentLevel.value - 1]);
+            }
             OnLevelUp?.Invoke(currentLevel.value, xpNeededForEachLevel.Length);
         }
 

@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JJN.PlayerSystem.Inventory.LootPile
   lootPile:
   - {fileID: 11400000, guid: 5540eef0ea292e441a0dbe605777300d, type: 2}
+  - {fileID: 11400000, guid: 6f0c644bb5417784f8bf3984293e78b4, type: 2}

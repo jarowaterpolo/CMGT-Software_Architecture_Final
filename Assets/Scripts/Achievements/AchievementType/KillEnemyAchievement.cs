@@ -19,19 +19,19 @@ namespace JJN.Achievements
         void IncreaseEnemiesKilled(EventData eventData)
         {
             EnemyDieEventData enemyDieEventData = (EnemyDieEventData)eventData;
-            Debug.Log("achievement enemy killed");
+            //Debug.Log("achievement enemy killed");
             if (specificEnemy)
             {
                 if (enemyDieEventData.enemyName == enemyToKill)
                 {
                     _enemiesKilled++;
-                    Debug.Log($"specific enemy killed, now killed {_enemiesKilled} of them");
+                    //Debug.Log($"specific enemy killed, now killed {_enemiesKilled} of them");
                 }
             }
             else
             {
                 _enemiesKilled++;
-                Debug.Log($"enemy killed, now killed {_enemiesKilled} of them");
+                //Debug.Log($"enemy killed, now killed {_enemiesKilled} of them");
             }
         }
         public override void Initialize()

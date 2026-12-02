@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b779acff162f90b479271aff652cb448, type: 3}
+  m_Name: ReachLevel3
+  m_EditorClassIdentifier: Assembly-CSharp::JJN.Achievements.ReachLevelAchievement
+  id: 2
+  achievementName: basic Lvl-er
+  description: Reach Lvl 3
+  sprite: {fileID: -221335167, guid: ce0bb48b3835906499355a8731f9d7a1, type: 3}
+  hasBeenDisplayed: 0
+  lvlToReach: 3

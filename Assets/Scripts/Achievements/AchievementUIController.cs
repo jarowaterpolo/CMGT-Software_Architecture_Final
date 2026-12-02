@@ -56,10 +56,11 @@ namespace JJN.Achievements
         public void SetUI(Achievement achievement)
         {
             idText.text = achievement.id.ToString();
-            nameText.text = achievement.name;
+            nameText.text = achievement.achievementName;
             descriptionText.text = achievement.description;
             icon.sprite = achievement.sprite;
             icon.color = new(1,1,1,1);
+            _icon_col = icon.color;
 
             // Update the UI layout before scrolling.
             Canvas.ForceUpdateCanvases();

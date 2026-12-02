@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 44c32e82c6cdaa04b89df431e7b391e3, type: 3}
-  m_Name: FirstKill
+  m_Name: GoblinKingKiller
   m_EditorClassIdentifier: Assembly-CSharp::JJN.Achievements.KillEnemyAchievement
-  id: 0
-  achievementName: First Start
-  description: Kill 1 enemy
+  id: 3
+  achievementName: Goblin King Killer
+  description: Kill the goblin king
   sprite: {fileID: 21300000, guid: a9d1b50f5054b6e4e8de177a3a2e583b, type: 3}
   hasBeenDisplayed: 0
-  specificEnemy: 0
+  specificEnemy: 1
   amountToKill: 1
-  enemyToKill: 
+  enemyToKill: Goblin King

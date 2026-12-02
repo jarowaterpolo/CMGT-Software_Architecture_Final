@@ -1631,6 +1631,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JJN.Achievements.PlayerAchievementsController
   achievements:
+  - {fileID: 11400000, guid: bacf51f8d86971943a7dc78512c618e6, type: 2}
   - {fileID: 11400000, guid: dbdcd7cc63200174db47a7eee1bb67ee, type: 2}
 --- !u!1 &1623800470
 GameObject:
@@ -1935,10 +1936,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b9ea686513bf114d868798e352cfd5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JJN.Achievements.AchievementUIController
+  background: {fileID: 480138692}
   idText: {fileID: 309262806}
   nameText: {fileID: 1757663458}
   descriptionText: {fileID: 1623800472}
   icon: {fileID: 1225311282}
+  stayDuration: 3
+  fadeDuration: 2
 --- !u!1 &1757663456
 GameObject:
   m_ObjectHideFlags: 0

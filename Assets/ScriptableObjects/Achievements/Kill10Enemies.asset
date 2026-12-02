@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44c32e82c6cdaa04b89df431e7b391e3, type: 3}
   m_Name: Kill10Enemies
   m_EditorClassIdentifier: Assembly-CSharp::JJN.Achievements.KillEnemyAchievement
-  id: 0
+  id: 1
   achievementName: Killing Start
   description: Killing 10 enemies
   sprite: {fileID: 21300000, guid: a9d1b50f5054b6e4e8de177a3a2e583b, type: 3}

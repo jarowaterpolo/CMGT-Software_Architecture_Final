@@ -1,5 +1,5 @@
+using JJN.DungeonGeneration;
 using JJN.PathFinding;
-using JJNDungeonGeneration;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

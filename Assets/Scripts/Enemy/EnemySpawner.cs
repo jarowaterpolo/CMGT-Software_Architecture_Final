@@ -1,6 +1,6 @@
 using JJN.PlayerSystem;
 using JJN.ScriptableObjects;
-using JJNDungeonGeneration;
+using JJN.DungeonGeneration;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

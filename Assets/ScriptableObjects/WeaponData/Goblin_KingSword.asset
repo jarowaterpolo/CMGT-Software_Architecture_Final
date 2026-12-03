@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JJN.PlayerSystem.Inventory.WeaponData
   id: goblin_king_sword
   itemName: Goblin King Sword
-  itemIcon: {fileID: 21300000, guid: c8ba545373397ca4eae4a425a56dbd40, type: 3}
-  itemModel: {fileID: 2414239029462320182, guid: 97acd026654f4d847be11bd3b7904da4, type: 3}
+  itemIcon: {fileID: 21300000, guid: e40792e240e1dcb4c8f3fc5fdbe71b16, type: 3}
+  itemModel: {fileID: 398758599246387100, guid: 69a9b52749728fa4580d9f40ee2366a9, type: 3}
   type: 0
   range: 2
   attack: 2

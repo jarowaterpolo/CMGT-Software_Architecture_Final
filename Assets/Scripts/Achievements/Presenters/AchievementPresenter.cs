@@ -5,7 +5,7 @@ using System.Collections;
 
 namespace JJN.Achievements
 {
-    public class AchievementUIController : MonoBehaviour
+    public class AchievementPresenter : MonoBehaviour
     {
         [SerializeField]
         private Image background;

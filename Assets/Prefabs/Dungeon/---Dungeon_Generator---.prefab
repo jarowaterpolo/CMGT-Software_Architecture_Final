@@ -20,6 +20,8 @@ GameObject:
   - component: {fileID: 6590108003068917127}
   - component: {fileID: 5533290996933565585}
   - component: {fileID: 3043453027150643498}
+  - component: {fileID: 1608484547452461314}
+  - component: {fileID: 7099673615781252299}
   - component: {fileID: 8683774579756140670}
   - component: {fileID: 2352964490405841709}
   m_Layer: 0
@@ -78,14 +80,14 @@ MonoBehaviour:
   minRoomSize:
     x: 0
     y: 0
-    width: 16
-    height: 16
+    width: 20
+    height: 20
   splitHorizontally: 0
   roomIndex: 0
   showDoneRooms: 0
   showOverlaps: 0
-  doorRandomRange: {x: 1, y: 7}
-  doorSize: 2
+  doorRandomRange: {x: 1, y: 15}
+  doorSize: 4
   dungeonDrawHeight: 0
   Seed: 0
   useRandomSeed: 1
@@ -219,7 +221,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   waitingType: 0
-  splitDelay: 0
+  splitDelay: 0.2
   colors:
   - {r: 0, g: 1, b: 0, a: 1}
   - {r: 1, g: 0, b: 0, a: 1}
@@ -241,10 +243,10 @@ MonoBehaviour:
   - {fileID: 1101854243242586750, guid: 9af5940ba09e5cf4ba49f4f4a7499734, type: 3}
   - {fileID: 2332635802036050994, guid: 8524f423bd036ce49ae38ef74987bf30, type: 3}
   - {fileID: 0}
-  - {fileID: 1372843384136798871, guid: 4ad06c6986a1017469b5cfc5a9e72d93, type: 3}
-  - {fileID: 1439830287679925322, guid: 57bd03686185d1d4a902e67a832616d6, type: 3}
-  - {fileID: 1372843384136798871, guid: bec7bf3667e9fdb418de6b18f8f0afa1, type: 3}
-  - {fileID: 1372843384136798871, guid: a6213ec31b86d9a4493d33a346c7b19e, type: 3}
+  - {fileID: 2782492685714389012, guid: b8f514f7a73d6c94c8b67ec0bad6ecea, type: 3}
+  - {fileID: 904172770564104489, guid: 9d9cac3c91424064ca1ae3ebdee916e8, type: 3}
+  - {fileID: 1333451163612768443, guid: 5a91cd42439c00647bc43f937a6cc9ef, type: 3}
+  - {fileID: 1896077830943904942, guid: 2cf8dbd6466b93e489201fbd092a6644, type: 3}
   - {fileID: 0}
   dungeonParent: {fileID: 0}
 --- !u!114 &7473206168061209009
@@ -281,7 +283,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6979452253434566875}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2e4878fca553ca14ab04b93761fad27d, type: 3}
   m_Name: 
@@ -346,6 +348,57 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   DoDebugDraw: 0
   navMesh: {fileID: 0}
+--- !u!114 &1608484547452461314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6979452253434566875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fc1c4af10df13b4bbaa8b7900b305d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JJNDungeonGeneration.ItemContainerGeneration
+  waitingType: 0
+  splitDelay: 0.05
+  colors:
+  - {r: 0, g: 1, b: 0, a: 1}
+  - {r: 1, g: 0, b: 0, a: 1}
+  - {r: 0, g: 1, b: 1, a: 1}
+  - {r: 0, g: 0, b: 0, a: 1}
+  - {r: 255, g: 175, b: 0, a: 1}
+  - {r: 0, g: 0, b: 1, a: 1}
+  audioSource: {fileID: 0}
+  DoDebugDraw: 0
+  itemContainersParent: {fileID: 0}
+  itemContainers:
+  - {fileID: 4166275685405292872, guid: e8a32d212b34add459e72eb111b54360, type: 3}
+--- !u!114 &7099673615781252299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6979452253434566875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29732603e6a328d49b16f0858b71a31f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JJNDungeonGeneration.GateGeneration
+  waitingType: 0
+  splitDelay: 0.05
+  colors:
+  - {r: 0, g: 1, b: 0, a: 1}
+  - {r: 1, g: 0, b: 0, a: 1}
+  - {r: 0, g: 1, b: 1, a: 1}
+  - {r: 0, g: 0, b: 0, a: 1}
+  - {r: 255, g: 175, b: 0, a: 1}
+  - {r: 0, g: 0, b: 1, a: 1}
+  audioSource: {fileID: 0}
+  DoDebugDraw: 0
+  dungeonParent: {fileID: 0}
+  gate: {fileID: 3188233289931903360, guid: a3f76ee7c4c12de40a57963fcfe7f813, type: 3}
 --- !u!114 &8683774579756140670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -388,6 +441,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: JJN.PathFinding.EnemySpawner, Assembly-CSharp
+        m_MethodName: StartSpawningEnemies
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

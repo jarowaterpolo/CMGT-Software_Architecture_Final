@@ -18,6 +18,8 @@ GameObject:
   - component: {fileID: 4872141258332412035}
   - component: {fileID: 6140917253219863673}
   - component: {fileID: 5845418595081599531}
+  - component: {fileID: 7684500418988259741}
+  - component: {fileID: 406895554141188542}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -284,6 +286,33 @@ MonoBehaviour:
   xpNeededForEachLevel: 0a0000001e0000003200000064000000c8000000
   currentXP: {fileID: 11400000, guid: 03b4479badc814e4eb66e620bc88f5f7, type: 2}
   currentLevel: {fileID: 11400000, guid: 135171b039027e844bca0e9bd89e302f, type: 2}
+--- !u!114 &7684500418988259741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 465982432517273028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d04327e56952e445a34a328edbb8e30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JJN.FSM.PlayerDeathController
+--- !u!114 &406895554141188542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 465982432517273028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f178c5ffdb845d41bef065fceb8e068, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  skills:
+  - {fileID: 11400000, guid: b2942592b780e544bb349429a427ecdb, type: 2}
+  - {fileID: 11400000, guid: 5c6bacb9e674fcb4fac55287b6950940, type: 2}
 --- !u!1 &1007294205821904271
 GameObject:
   m_ObjectHideFlags: 0

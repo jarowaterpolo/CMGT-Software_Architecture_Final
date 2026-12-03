@@ -1,6 +1,7 @@
 using JJN.Enemy;
 using JJN.ItemSystem;
 using JJN.QuestSystem.Quests;
+using JJN.Skills;
 using UnityEngine;
 // All game events are listed here
 
@@ -219,6 +220,34 @@ public class AdvanceStageEventData : EventData
         {
             return "Event name: " + name + "\n" +
                    "Cast at player position: " + playerTransform.position + "\n";
+        }
+    }
+}
+
+/// <summary>
+/// Published by anything using a skill
+/// </summary>
+public class SkillEventData : EventData
+{
+    public Transform casterTransform;
+    public Skill usedSkill;
+    public SkillEventData(Transform pPlayerTransform, Skill skill)
+    {
+        name = "AdvanceStageEvent";
+        casterTransform = pPlayerTransform;
+        usedSkill = skill;
+    }
+
+    //Overriding ToString method to display event information for debugging
+    public override string ToString()
+    {
+        if (casterTransform == null || usedSkill == null)
+            return "caster or skill not found";
+        else
+        {
+            return "Event name: " + name + "\n" +
+                   "Cast at position: " + casterTransform.position + "\n" +
+                    "Casted: " + usedSkill.name + "\n";
         }
     }
 }

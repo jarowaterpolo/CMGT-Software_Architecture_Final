@@ -76,7 +76,9 @@ PrefabInstance:
       propertyPath: patrolWaypointsAmount
       value: 4
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6667949567386538, guid: 2f7c7b8b61113984f921c8661c134221, type: 3}
+    - {fileID: 6130107710180501916, guid: 2f7c7b8b61113984f921c8661c134221, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:

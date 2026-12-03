@@ -6,6 +6,7 @@ using UnityEngine;
 using System.Collections;
 using JJN.ItemSystem;
 using JJN.FSM;
+using JJN.Skills;
 
 namespace JJN.Enemy
 {
@@ -150,6 +151,27 @@ namespace JJN.Enemy
                 }
             }
         }
+        void OnSkillUsed(SkillEventData skillEventData)
+        {
+            if (skillEventData.casterTransform.CompareTag("Player"))
+            {
+                switch (skillEventData.usedSkill)
+                {
+                    case DamageSkill damageSkill:
+                        if (Vector3.Distance(transform.position, skillEventData.casterTransform.position) < damageSkill.range)
+                        {
+                            CurrentHP -= damageSkill.damage;
+
+                            blackboard.hp = _currentEnemyHP;
+
+                            _materialPropertyBlock.SetColor("_BaseColor", new Color(.5f, 0f, 0f, 1f));
+                            _renderer.SetPropertyBlock(_materialPropertyBlock);
+                            StartCoroutine(ResetColor());
+                        }
+                        break;
+                }
+            }
+        }
 
         IEnumerator ResetColor()
         {
@@ -173,13 +195,16 @@ namespace JJN.Enemy
         private void OnEnable()
         {
             PlayerHP.onDeath += DestorySelf;
-            EventBus<AttackEventData>.OnEventPublished += GetHit; 
+            EventBus<AttackEventData>.OnEventPublished += GetHit;
+            EventBus<SkillEventData>.OnEventPublished += OnSkillUsed;
         }
 
         private void OnDisable()
         {
             PlayerHP.onDeath -= DestorySelf;
             EventBus<AttackEventData>.OnEventPublished -= GetHit;
+            EventBus<SkillEventData>.OnEventPublished -= OnSkillUsed;
+
         }
 
         private void OnDrawGizmos()

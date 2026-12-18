@@ -155,6 +155,7 @@ MonoBehaviour:
   enemyParent: {fileID: 1654560257}
   maxEnemyCount: 40
   stage: {fileID: 11400000, guid: 366e5fbae5f453f42b0f313abfb127b6, type: 2}
+  spawnSphereRange: 3
 --- !u!4 &49807563
 Transform:
   m_ObjectHideFlags: 0

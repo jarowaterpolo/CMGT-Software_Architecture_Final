@@ -18,6 +18,7 @@ namespace JJN.PlayerSystem.Presenters
             {
                 _hpText = GetComponent<TMP_Text>();
             }
+            UpdateHPText(0);
         }
 
         void UpdateHPText(int num)

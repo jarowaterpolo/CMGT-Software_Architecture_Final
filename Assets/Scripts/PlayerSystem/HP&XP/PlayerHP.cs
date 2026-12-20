@@ -14,6 +14,10 @@ namespace JJN.ScriptableObjects
 
         private int _HP_value;
         private int _maxHP_value;
+
+        [NonSerialized]
+        private bool _isInitialized = false;
+
         public int HP_value
         {
             set
@@ -56,6 +60,11 @@ namespace JJN.ScriptableObjects
 #if UNITY_EDITOR
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
 #endif
+            if (!_isInitialized)
+            {
+                SetStartingHP();
+                _isInitialized = true;
+            }
         }
         private void OnDisable()
         {
@@ -67,7 +76,16 @@ namespace JJN.ScriptableObjects
 #if UNITY_EDITOR
         private void OnPlayModeStateChanged(PlayModeStateChange state)
         {
-            SetStartingHP();
+            if (state == PlayModeStateChange.EnteredPlayMode)
+            {
+                _isInitialized = false;
+                SetStartingHP();
+                _isInitialized = true;
+            }
+            else if (state == PlayModeStateChange.ExitingPlayMode)
+            {
+                _isInitialized = false;
+            }
         }
 #endif
         public void SetStartingHP()

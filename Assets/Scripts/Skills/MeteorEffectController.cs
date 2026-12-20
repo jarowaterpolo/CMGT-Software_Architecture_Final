@@ -24,7 +24,6 @@ namespace JJN.Skills
             var currentY = transform.GetChild(0).position.y;
             if (currentY < _caster.position.y + impactOffsetY)
             {
-                Debug.Log($"Meteor impacted at Y: {currentY}, Caster Y: {_caster.position.y}");
                 _hasMadeInpact = true;
                 _onTriggerDamage?.Invoke(null);
             }

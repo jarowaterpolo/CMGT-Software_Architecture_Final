@@ -1,3 +1,4 @@
+using JJN.ScriptableObjects;
 using UnityEngine;
 
 namespace JJN.PlayerSystem.Movement
@@ -5,38 +6,52 @@ namespace JJN.PlayerSystem.Movement
     public class PlayerMovementController : MonoBehaviour
     {
         [Header("Ground Check")]
-        public float groundDistance = 0.4f;
+        [SerializeField]
+        private float groundDistance = 0.4f;
         private bool _isGrounded;
 
         [Header("Movement Settings")]
-        public float maxSpeed = 5f;
-        public float sprintMultiplier = 1.6f;
-        public float drag = 6f;
+        [SerializeField]
+        private float maxSpeed = 5f;
+        [SerializeField]
+        private float sprintMultiplier = 1.6f;
+        [SerializeField]
+        private float drag = 6f;
 
         [Header("Mouse Settings")]
-        public float mouseSensitivity = 100f;
-        public Transform playerCamera;
+        [SerializeField]
+        private float mouseSensitivity = 100f;
+        [SerializeField]
+        private Transform playerCamera;
 
         [Header("Jump Settings")]
-        public float jumpForce = 7f;
+        [SerializeField] 
+        private float jumpForce = 7f;
         private bool _jumpRequested = false;
 
         [Header("Footstep Audio")]
-        public AudioSource footstepSource;
-        public AudioClip[] footstepClips;
-        public float stepInterval = 0.5f;
+        [SerializeField]
+        private AudioSource footstepSource;
+        [SerializeField] 
+        private AudioClip[] footstepClips;
+        [SerializeField]
+        private float stepInterval = 0.5f;
         private float _stepTimer = 0f;
+
+        [Header("Buffs")]
+        [SerializeField]
+        private IntValueWithAction speedUpBuff;
+
+        [Space(10)]
+        [SerializeField]
+        private PlayerInventoryController inventoryController;
 
         private Rigidbody _rb;
         private float _xRotation;
 
-        [Space(10)]
-
-        [SerializeField]
-        private PlayerInventoryController inventoryController;
-
         private bool _isDefending;
         private float _defendingSlowdown = 1;
+
 
         private void Start()
         {
@@ -96,7 +111,7 @@ namespace JJN.PlayerSystem.Movement
                 Vector3 moveDir = (transform.right * moveX + transform.forward * moveZ).normalized;
 
                 bool isSprinting = Input.GetKey(KeyCode.LeftShift) && _isGrounded && !_isDefending;
-                float currentMaxSpeed = isSprinting ? maxSpeed * sprintMultiplier : maxSpeed * _defendingSlowdown;
+                float currentMaxSpeed = isSprinting ? (maxSpeed + speedUpBuff.value) * sprintMultiplier : (maxSpeed + speedUpBuff.value) * _defendingSlowdown;
 
                 // Calculate target velocity
                 Vector3 targetVelocity = moveDir * currentMaxSpeed;

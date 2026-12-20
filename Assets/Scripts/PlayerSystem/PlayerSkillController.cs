@@ -1,8 +1,8 @@
 using PlayerSystem.Values;
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace JJN.Skills
 {
@@ -13,20 +13,29 @@ namespace JJN.Skills
         [SerializeField]
         private SkillPresenter skillPresenterPrefab;
         [SerializeField]
-        private float effectDuration = 2;
-        public Skill[] skills;
+        private float effectDuration = 1.5f;
+
+        [SerializeField]
+        private ActiveSkill[] activeSkills;
+        [SerializeField]
+        private PassiveSkill[] passiveSkills;
+
+        public static event Action<Skill> onUnlockSkill;
+
+        private int _currentLvl;
+        //dev
         private bool _devDoSkipCooldown = false;
 
         void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Alpha1) && skills[0] != null && skills[0].unlocked)
+            if (Input.GetKeyDown(KeyCode.Alpha1) && activeSkills[0] != null && activeSkills[0].unlocked)
             {
-                StartCoroutine(UseSkill(skills[0]));
+                StartCoroutine(UseSkill(activeSkills[0]));
             }
 
-            if (Input.GetKeyDown(KeyCode.Alpha2) && skills[1] != null && skills[1].unlocked)
+            if (Input.GetKeyDown(KeyCode.Alpha2) && activeSkills[1] != null && activeSkills[1].unlocked)
             {
-                StartCoroutine(UseSkill(skills[1]));
+                StartCoroutine(UseSkill(activeSkills[1]));
             }
 
 #if UNITY_EDITOR
@@ -37,7 +46,7 @@ namespace JJN.Skills
 #endif
         }
 
-        IEnumerator UseSkill(Skill skill)
+        IEnumerator UseSkill(ActiveSkill skill)
         {
             if (!_devDoSkipCooldown)
             {
@@ -59,43 +68,94 @@ namespace JJN.Skills
 
         public void OnLevelUp(int currentLvl, int maxLvl)
         {
-            if (currentLvl == 3)
-            {
-                if (skills[0] != null)
-                {
-                    skills[0].unlocked = true;
-                    SkillPresenter skillPresenter = Instantiate(skillPresenterPrefab);
-                    skillPresenter.transform.SetParent(skillsParent);
-                    skillPresenter.Init(ref skills[0], 1);
+            _currentLvl = currentLvl;
+            var idToFind = _currentLvl - 2;
+            Skill skillToUnlock = null;
 
+            foreach (var skill in activeSkills)
+            {
+                if (skill.id == idToFind)
+                {
+                    skillToUnlock = skill;
                 }
             }
 
-            if (currentLvl == 5)
+            foreach (var skill in passiveSkills) 
             {
-                if (skills[1] != null)
+                if (skill.id == idToFind)
                 {
-                    skills[1].unlocked = true;
-                    SkillPresenter skillPresenter = Instantiate(skillPresenterPrefab);
-                    skillPresenter.transform.SetParent(skillsParent);
-                    skillPresenter.Init(ref skills[1], 2);
+                    skillToUnlock = skill;
                 }
+            }
+            UnlockSkill(skillToUnlock);
+        }
+
+        private void UnlockSkill(Skill skill)
+        {
+            if (skill != null)
+            {
+                skill.unlocked = true;
+                if (skill is PassiveSkill passiveSkill)
+                {
+                    passiveSkill.playerStat.value = passiveSkill.buffValue;
+                }
+                if (skill is ActiveSkill activeSkill)
+                {
+                    activeSkill.caster = transform;
+                }
+                onUnlockSkill.Invoke(skill);
+            }
+        }
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            for (int i = 3; i < _currentLvl + 1; i++) 
+            {
+                var idToFind = i - 2;
+                Skill skillToUnlock = null;
+
+                foreach (var skill in activeSkills)
+                {
+                    if (skill.id == idToFind)
+                    {
+                        skillToUnlock = skill;
+                    }
+                }
+
+                foreach (var skill in passiveSkills)
+                {
+                    if (skill.id == idToFind)
+                    {
+                        skillToUnlock = skill;
+                    }
+                }
+                UnlockSkill(skillToUnlock);
             }
         }
 
         private void OnEnable()
         {
-            foreach (var skill in skills) 
-            {
-                skill.caster = transform;
-                skill.unlocked = false;
-            }
-            _devDoSkipCooldown = false;
             PlayerXPController.OnLevelUp += OnLevelUp;
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
         private void OnDisable()
         {
             PlayerXPController.OnLevelUp -= OnLevelUp;
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+
+        private void OnApplicationQuit()
+        {
+            foreach (var skill in activeSkills) 
+            {
+                skill.caster = transform;
+                skill.unlocked = false;
+            }
+            foreach (var skill in passiveSkills)
+            {
+                skill.playerStat.value = 0;
+            }
+            _devDoSkipCooldown = false;
         }
     }
 }

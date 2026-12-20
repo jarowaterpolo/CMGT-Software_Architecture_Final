@@ -95,32 +95,40 @@ public class EquipItemEventData : EventData
 public class AttackEventData : EventData
 {
     public Weapon weaponData;
+    public int buffValue;
     public GameObject weaponUser;
-    public AttackEventData(Weapon pWeaponData,GameObject pWeaponUser)
+    public AttackEventData(Weapon pWeaponData, int pBuffValue,GameObject pWeaponUser)
     {
         name = "AttackEvent";
         weaponData = pWeaponData;
+        buffValue = pBuffValue;
         weaponUser = pWeaponUser;
     }
 
     //Overriding ToString method to display event information for debugging
     public override string ToString()
     {
-        return "Event name: " + name + "\n" +
-            $"Weapon: {weaponData.ItemName} used by: " + weaponUser.name;
+        var eventString = "Event name: " + name + "\n" +
+            $"Weapon: {weaponData.ItemName} used by: " + weaponUser.name + "\n";
+        if ( buffValue > 0)
+        {
+            eventString += $"And damage was buffed by: {buffValue} \n";
+        }
+        return eventString;
     }
-
 }
 
 public class DefendEventData : EventData
 {
     public Shield shieldData;
+    public int buffValue;
     public GameObject shieldUser;
     public bool isBlocking;
-    public DefendEventData(Shield pShieldData, GameObject pShieldUser, bool pIsBlocking)
+    public DefendEventData(Shield pShieldData, int pBuffValue, GameObject pShieldUser, bool pIsBlocking)
     {
         name = "DefendEvent";
         shieldData = pShieldData;
+        buffValue = pBuffValue;
         shieldUser = pShieldUser;
         isBlocking = pIsBlocking;
     }
@@ -128,8 +136,13 @@ public class DefendEventData : EventData
     //Overriding ToString method to display event information for debugging
     public override string ToString()
     {
-        return "Event name: " + name + "\n" +
+        var eventString = "Event name: " + name + "\n" +
             $"Shield: {shieldData.ItemName} used by: " + shieldUser.name;
+        if (buffValue > 0)
+        {
+            eventString += $"And defence was buffed by: {buffValue} \n";
+        }
+        return eventString;
     }
 
 }
@@ -230,8 +243,8 @@ public class AdvanceStageEventData : EventData
 public class SkillEventData : EventData
 {
     public Transform casterTransform;
-    public Skill usedSkill;
-    public SkillEventData(Transform pPlayerTransform, Skill skill)
+    public ActiveSkill usedSkill;
+    public SkillEventData(Transform pPlayerTransform, ActiveSkill skill)
     {
         name = "AdvanceStageEvent";
         casterTransform = pPlayerTransform;

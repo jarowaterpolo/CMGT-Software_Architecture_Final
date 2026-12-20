@@ -136,7 +136,7 @@ namespace JJN.Enemy
                 {
                     int damageDealt;
                     bool didCrit;
-                    (damageDealt, didCrit) = Calculator.CalculateDamage(attackEventData.weaponData.Attack, attackEventData.weaponData.CritChance, attackEventData.weaponData.CritDamageMult, 0, false);
+                    (damageDealt, didCrit) = Calculator.CalculateDamage(attackEventData.weaponData.Attack + attackEventData.buffValue, attackEventData.weaponData.CritChance, attackEventData.weaponData.CritDamageMult, 0, false);
                     CurrentHP -= damageDealt;
 
                     blackboard.hp = _currentEnemyHP;

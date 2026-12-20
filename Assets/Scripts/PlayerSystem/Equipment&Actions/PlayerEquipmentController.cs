@@ -1,11 +1,9 @@
-using JJN.FSM;
 using JJN.ItemSystem;
 using JJN.PlayerSystem.Movement;
 using JJN.ScriptableObjects;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace JJN.PlayerSystem.Inventory
 {
@@ -19,6 +17,13 @@ namespace JJN.PlayerSystem.Inventory
         private EquipmentPresenter equipmentPresenter;
         [SerializeField]
         private InUseEquipment inUseEquipment;
+
+        [Space(10)]
+        [Header("Buffs")]
+        [SerializeField]
+        private IntValueWithAction damageBuff;
+        [SerializeField]
+        private IntValueWithAction defenceBuff;
 
         private bool _isCurrentlyBlocking = false;
 
@@ -38,24 +43,23 @@ namespace JJN.PlayerSystem.Inventory
                 {
                     if (inUseEquipment.weaponData != null)
                     {
-                        EventBus<AttackEventData>.Publish(new AttackEventData(inUseEquipment.weaponData, gameObject));
+                        EventBus<AttackEventData>.Publish(new AttackEventData(inUseEquipment.weaponData, damageBuff.value, gameObject));
                         //Debug.Log($"{_weaponData.ItemName} used to attack");
                     }
                 }
-
 
                 if (inUseEquipment.shieldData != null)
                 {
                     if (Input.GetMouseButtonDown(1) && !_isCurrentlyBlocking)
                     {
-                        EventBus<DefendEventData>.Publish(new DefendEventData(inUseEquipment.shieldData, gameObject, true));
+                        EventBus<DefendEventData>.Publish(new DefendEventData(inUseEquipment.shieldData, defenceBuff.value, gameObject, true));
                         //Debug.Log($"using {_shieldData.ItemName} to defend");
                         _isCurrentlyBlocking = true;
                     }
 
                     if (Input.GetMouseButtonUp(1) && _isCurrentlyBlocking)
                     {
-                        EventBus<DefendEventData>.Publish(new DefendEventData(inUseEquipment.shieldData, gameObject, false));
+                        EventBus<DefendEventData>.Publish(new DefendEventData(inUseEquipment.shieldData, defenceBuff.value, gameObject, false));
                         //Debug.Log($"stopped defending");
                         _isCurrentlyBlocking = false;
                     }

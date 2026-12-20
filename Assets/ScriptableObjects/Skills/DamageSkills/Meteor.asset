@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: Meteor
   m_EditorClassIdentifier: Assembly-CSharp::JJN.Skills.DamageSkill
   icon: {fileID: -432153297, guid: ce0bb48b3835906499355a8731f9d7a1, type: 3}
+  id: 1
+  unlocked: 0
   cooldown: 5
+  numToUse: 1
   caster: {fileID: 0}
   skillOnCooldown: 0
-  unlocked: 0
   damageType: {fileID: 11400000, guid: b34f48aeb6939f540b363118e71ea7e0, type: 2}
   range: 5
   damage: 10

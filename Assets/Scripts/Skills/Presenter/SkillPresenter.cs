@@ -10,10 +10,14 @@ namespace JJN.Skills
         private Image iconImage;
         [SerializeField]
         private TMP_Text skillNum;
-        public void Init(ref Skill skill, int useNum)
+
+        public void Init(ref Skill skill)
         {
             iconImage.sprite = skill.icon;
-            skillNum.text = useNum.ToString();
+            if (skill is ActiveSkill activeSkill)
+            {
+                skillNum.text = activeSkill.numToUse.ToString();
+            }
         }
     }
 }

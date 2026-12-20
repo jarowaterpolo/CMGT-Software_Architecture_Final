@@ -29,7 +29,7 @@ namespace JJN.PlayerSystem.Values
                     //hp.HP_value -= attackEventData._weaponData.Attack;
                     bool didCrit;
                     int totalDamage;
-                    (totalDamage, didCrit) = Calculator.CalculateDamage(attackEventData.weaponData.Attack, attackEventData.weaponData.CritChance, attackEventData.weaponData.CritDamageMult, _defendValue, _isDefending);
+                    (totalDamage, didCrit) = Calculator.CalculateDamage(attackEventData.weaponData.Attack + attackEventData.buffValue, attackEventData.weaponData.CritChance, attackEventData.weaponData.CritDamageMult, _defendValue, _isDefending);
                     if (totalDamage > 0 && !PlayerDeathController.IsDead)
                     {
                         hp.HP_value -= totalDamage;
@@ -62,7 +62,7 @@ namespace JJN.PlayerSystem.Values
             if (defendEventData.shieldUser.CompareTag("Player"))
             {
                 _isDefending = defendEventData.isBlocking;
-                _defendValue = defendEventData.shieldData.Defense;
+                _defendValue = defendEventData.shieldData.Defense + defendEventData.buffValue;
             }
         }
 

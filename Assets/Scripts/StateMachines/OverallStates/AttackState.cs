@@ -17,7 +17,7 @@ namespace JJN.FSM
         {
             base.Enter();
             _attackStartTime = Time.time;
-            EventBus<AttackEventData>.Publish(new AttackEventData(blackboard.weapon, _transform.gameObject));
+            EventBus<AttackEventData>.Publish(new AttackEventData(blackboard.weapon, 0, _transform.gameObject));
             //Debug.Log($"{_transform.gameObject.name} is attacking {blackboard.targetTransform.gameObject.name}");
         }
         public bool FinishedAttacking()

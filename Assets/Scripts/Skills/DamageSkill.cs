@@ -3,7 +3,7 @@ using UnityEngine;
 namespace JJN.Skills
 {
     [CreateAssetMenu(fileName = "DamageSkill", menuName = "Skills/DamageSkill")]
-    public class DamageSkill : Skill
+    public class DamageSkill : ActiveSkill
     {
         public DamageType damageType;
         public float range;

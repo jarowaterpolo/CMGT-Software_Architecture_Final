@@ -181,6 +181,7 @@ GameObject:
   m_Component:
   - component: {fileID: 154640696}
   - component: {fileID: 154640697}
+  - component: {fileID: 154640698}
   m_Layer: 5
   m_Name: Skills
   m_TagString: Untagged
@@ -233,6 +234,19 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &154640698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 154640695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75a551107959bf74cbd974e04fb29151, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  skillPresenterPrefab: {fileID: 2736677323095167763, guid: f6d1ef6bdba84ad4ca0d5bc83ee63024, type: 3}
 --- !u!1 &186125769
 GameObject:
   m_ObjectHideFlags: 0
@@ -1226,12 +1240,40 @@ PrefabInstance:
       objectReference: {fileID: 154640696}
     - target: {fileID: 406895554141188542, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
       propertyPath: effectDuration
-      value: 1
+      value: 1.3
       objectReference: {fileID: 0}
     - target: {fileID: 406895554141188542, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
       propertyPath: skillPresenterPrefab
       value: 
       objectReference: {fileID: 2736677323095167763, guid: f6d1ef6bdba84ad4ca0d5bc83ee63024, type: 3}
+    - target: {fileID: 406895554141188542, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
+      propertyPath: activeSkills.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 406895554141188542, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
+      propertyPath: passiveSkills.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 406895554141188542, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
+      propertyPath: 'activeSkills.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: b2942592b780e544bb349429a427ecdb, type: 2}
+    - target: {fileID: 406895554141188542, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
+      propertyPath: 'activeSkills.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5c6bacb9e674fcb4fac55287b6950940, type: 2}
+    - target: {fileID: 406895554141188542, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
+      propertyPath: 'passiveSkills.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 33d22da746ee88f42afc3a3349e051e0, type: 2}
+    - target: {fileID: 406895554141188542, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
+      propertyPath: 'passiveSkills.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0de383b437c125c4bb7dc17141be0e71, type: 2}
+    - target: {fileID: 406895554141188542, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
+      propertyPath: 'passiveSkills.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e87f81e8e690ec7488e257be4d870055, type: 2}
     - target: {fileID: 465982432517273028, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1240,6 +1282,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1966862302005157275, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
+      propertyPath: speedUpBuff
+      value: 
+      objectReference: {fileID: 11400000, guid: c4b1a6b65bb126a41b8ae9ec8bd1a775, type: 2}
     - target: {fileID: 4178829607780011803, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1281,6 +1327,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4872141258332412035, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
+      propertyPath: damageBuff
+      value: 
+      objectReference: {fileID: 11400000, guid: 19a40c874a73e094c8b14530097afc57, type: 2}
+    - target: {fileID: 4872141258332412035, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
+      propertyPath: defenceBuff
+      value: 
+      objectReference: {fileID: 11400000, guid: 17a5df77031566842a75fffb1afb7c66, type: 2}
+    - target: {fileID: 4872141258332412035, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
       propertyPath: playerInventory
       value: 
       objectReference: {fileID: 1766990199}
@@ -1304,6 +1358,14 @@ PrefabInstance:
       propertyPath: closeInventory.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 1531475467}
+    - target: {fileID: 5845418595081599531, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
+      propertyPath: xpNeededForEachLevel.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5845418595081599531, guid: 50fb80c5a04013c41a34f14164fb70d4, type: 3}
+      propertyPath: 'xpNeededForEachLevel.Array.data[5]'
+      value: 1000
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

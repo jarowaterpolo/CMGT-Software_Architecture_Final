@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: UltraKill
   m_EditorClassIdentifier: Assembly-CSharp::JJN.Skills.DamageSkill
   icon: {fileID: -427800402, guid: ce0bb48b3835906499355a8731f9d7a1, type: 3}
+  id: 3
+  unlocked: 0
   cooldown: 100
+  numToUse: 2
   caster: {fileID: 0}
   skillOnCooldown: 0
-  unlocked: 0
   damageType: {fileID: 11400000, guid: 04791b35c72210b49addccc559d38cfc, type: 2}
   range: 10
   damage: 100

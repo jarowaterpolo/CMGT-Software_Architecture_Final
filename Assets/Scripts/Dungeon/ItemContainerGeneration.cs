@@ -48,7 +48,7 @@ namespace JJN.DungeonGeneration
                 if (randomNum < 33)
                 {
                     randomItemContainer = itemContainers[UnityEngine.Random.Range(0, itemContainers.Length)];
-                    itemContainerSpawnPos = new(room.x + room.width / 2, 1, room.y + room.height / 2);
+                    itemContainerSpawnPos = new(room.x + room.width - 2, 1, room.y + room.height - 2);
                     Instantiate(randomItemContainer, itemContainerSpawnPos, Quaternion.identity, itemContainersParent);
                 }
                 if (waitingType != WaitingType.Instant) yield return CustomWait(waitingType, splitDelay);

@@ -7,6 +7,8 @@ obj
 Assembly-CSharp.csproj
 Assembly-CSharp-Editor.csproj
 *.sln
+*.zip
+*.csproj
 NaughtyAttributes.Core.csproj
 NaughtyAttributes.Editor.csproj
 NaughtyAttributes.Test.csproj

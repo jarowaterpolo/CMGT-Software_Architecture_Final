@@ -87,6 +87,9 @@ namespace JJN.PlayerSystem.Inventory
         public IEnumerator GetStartingEquipment()
         {
             yield return null;
+            bool gotWeapon = false;
+            bool gotShield = false;
+            bool gotSpecialItem = false;
             foreach (Item item in playerInventory.Items)
             {
                 if (item == null) continue;
@@ -96,19 +99,25 @@ namespace JJN.PlayerSystem.Inventory
                 switch (item)
                 {
                     case Weapon weapon:
+                        if (gotWeapon) continue;
                         inUseEquipment.weaponData = weapon;
                         equipmentPresenter.PresentItem(item, 1);
+                        gotWeapon = true;
                         //Debug.Log($"{item.ItemName} copied to _weaponData");
                         break;
 
                     case Shield shield:
+                        if (gotShield) continue;
                         inUseEquipment.shieldData = shield;
                         equipmentPresenter.PresentItem(item, 1);
+                        gotShield = true;
                         //Debug.Log($"{item.ItemName} copied to _shieldData");
                         break;
 
                     case SpecialItem specialItem:
+                        if (gotSpecialItem) continue;
                         inUseEquipment.itemData = specialItem;
+                        gotSpecialItem = true;
                         //Debug.Log($"{item.ItemName} copied to _itemData");
                         break;
                 }

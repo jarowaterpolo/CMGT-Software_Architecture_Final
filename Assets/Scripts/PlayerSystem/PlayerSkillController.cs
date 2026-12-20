@@ -129,6 +129,10 @@ namespace JJN.Skills
         {
             PlayerXPController.OnLevelUp += OnLevelUp;
             SceneManager.sceneLoaded += OnSceneLoaded;
+            foreach (var skill in passiveSkills)
+            {
+                skill.playerStat.value = 0;
+            }
         }
         private void OnDisable()
         {
@@ -142,10 +146,6 @@ namespace JJN.Skills
             {
                 skill.caster = transform;
                 skill.unlocked = false;
-            }
-            foreach (var skill in passiveSkills)
-            {
-                skill.playerStat.value = 0;
             }
             _devDoSkipCooldown = false;
         }

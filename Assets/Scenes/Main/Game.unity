@@ -1048,6 +1048,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerInventory
       objectReference: {fileID: 0}
+    - target: {fileID: 4124967976661142939, guid: b9825c8b66c8fb04aa99e36b1a930e39, type: 3}
+      propertyPath: itemDatas.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4124967976661142939, guid: b9825c8b66c8fb04aa99e36b1a930e39, type: 3}
+      propertyPath: 'itemDatas.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 9772fc05b34b5e7438a4c25240f564ae, type: 2}
+    - target: {fileID: 4124967976661142939, guid: b9825c8b66c8fb04aa99e36b1a930e39, type: 3}
+      propertyPath: 'itemDatas.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5540eef0ea292e441a0dbe605777300d, type: 2}
+    - target: {fileID: 4124967976661142939, guid: b9825c8b66c8fb04aa99e36b1a930e39, type: 3}
+      propertyPath: 'itemDatas.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f21ade8d9aa1bfb47ba1d930cf1f1c32, type: 2}
     - target: {fileID: 4443991034056136299, guid: b9825c8b66c8fb04aa99e36b1a930e39, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

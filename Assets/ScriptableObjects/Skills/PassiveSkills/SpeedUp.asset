@@ -15,5 +15,5 @@ MonoBehaviour:
   icon: {fileID: 594552982, guid: ce0bb48b3835906499355a8731f9d7a1, type: 3}
   id: 2
   unlocked: 1
-  buffValue: 2
+  buffValue: 3
   playerStat: {fileID: 11400000, guid: c4b1a6b65bb126a41b8ae9ec8bd1a775, type: 2}

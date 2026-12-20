@@ -6,11 +6,10 @@ namespace JJN
     {
         [SerializeField]
         protected float distanceNeededToTravel;
-        [SerializeField]
-        protected float speed;
+        public float speed;
         protected Vector3 _direction;
-        Vector3 _startPos;
-        Vector3 _targetPos;
+        protected Vector3 _startPos;
+        protected Vector3 _targetPos;
         
         public virtual void Setup()
         {

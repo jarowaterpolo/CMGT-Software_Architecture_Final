@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6946357087211258276}
+  - component: {fileID: 5518801450031825741}
   m_Layer: 0
   m_Name: FireCircle
   m_TagString: Untagged
@@ -39,6 +40,18 @@ Transform:
   - {fileID: 8615334949150071475}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5518801450031825741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5646132157240097583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1b8ff78946b3e545b799f1b19293333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JJN.Skills.FireCircleEffectController
 --- !u!1001 &1490634605195851292
 PrefabInstance:
   m_ObjectHideFlags: 0

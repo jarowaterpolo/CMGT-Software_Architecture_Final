@@ -22,3 +22,4 @@ MonoBehaviour:
   damageType: {fileID: 11400000, guid: b34f48aeb6939f540b363118e71ea7e0, type: 2}
   range: 5
   damage: 10
+  spawnOffset: {x: 0, y: 10, z: 0}

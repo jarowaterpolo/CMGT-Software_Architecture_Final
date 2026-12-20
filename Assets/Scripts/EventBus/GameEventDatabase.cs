@@ -244,11 +244,13 @@ public class SkillEventData : EventData
 {
     public Transform casterTransform;
     public ActiveSkill usedSkill;
-    public SkillEventData(Transform pPlayerTransform, ActiveSkill skill)
+    public GameObject target;
+    public SkillEventData(Transform pPlayerTransform, ActiveSkill skill, GameObject target = null)
     {
-        name = "AdvanceStageEvent";
+        name = "SkillEvent";
         casterTransform = pPlayerTransform;
         usedSkill = skill;
+        this.target = target;
     }
 
     //Overriding ToString method to display event information for debugging

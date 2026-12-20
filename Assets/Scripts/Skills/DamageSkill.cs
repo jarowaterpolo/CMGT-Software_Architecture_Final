@@ -8,25 +8,25 @@ namespace JJN.Skills
         public DamageType damageType;
         public float range;
         public int damage;
+        public Vector3 spawnOffset;
+
         public override void UseSkill()
         {
             base.UseSkill();
-            EventBus<SkillEventData>.Publish(new(caster, this));
         }
         public override void DoVisualEffect()
         {
             base.DoVisualEffect();
             if (damageType.effectPrefab != null)
             {
-                switch (damageType.name)
-                {
-                    case "Earth": 
-                        Instantiate(damageType.effectPrefab, caster.position + Vector3.up * 10, Quaternion.identity);
-                        break;
+                GameObject vfx = Instantiate(damageType.effectPrefab, caster.position + spawnOffset, Quaternion.identity);
 
-                    case "Fire":
-                        Instantiate(damageType.effectPrefab, caster.position + Vector3.down, Quaternion.identity);
-                        break;
+                if (vfx.TryGetComponent(out ISkillEffect skillEffect)) 
+                {
+                    skillEffect.Initialize(caster, this, (hitTarget) =>
+                    {
+                        EventBus<SkillEventData>.Publish(new(caster, this, hitTarget));
+                    });
                 }
             }
         }

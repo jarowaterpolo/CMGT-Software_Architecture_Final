@@ -5068,7 +5068,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83eab1b93ee62a14a9392b2c7918af86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JJN.Meteor
-  distanceNeededToTravel: 13
+  distanceNeededToTravel: 20
   speed: 10
 --- !u!1 &6416327212695916277
 GameObject:

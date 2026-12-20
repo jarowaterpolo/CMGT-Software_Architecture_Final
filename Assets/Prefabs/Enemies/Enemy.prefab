@@ -5173,7 +5173,6 @@ GameObject:
   - component: {fileID: 3042657700811426479}
   - component: {fileID: 3342167781598459520}
   - component: {fileID: 3366475296167822776}
-  - component: {fileID: 3272042316407801981}
   m_Layer: 0
   m_Name: BaseBody
   m_TagString: Untagged
@@ -5253,29 +5252,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &3272042316407801981
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3778493375828418679}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4273137474815613885
 GameObject:
   m_ObjectHideFlags: 0
@@ -5573,7 +5549,6 @@ GameObject:
   - component: {fileID: 8720614553242488531}
   - component: {fileID: 672166901940139577}
   - component: {fileID: 4358776352591987445}
-  - component: {fileID: 2216551526588478273}
   m_Layer: 0
   m_Name: Pupil
   m_TagString: Untagged
@@ -5653,27 +5628,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &2216551526588478273
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5379482924961923024}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5467120107319134082
 GameObject:
   m_ObjectHideFlags: 0
@@ -5725,10 +5679,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b7db5a55399ca6498ad82c9644cc4bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JJN.Enemy.Enemy
-  moveBehaviour: {fileID: 0}
+  blackboard: {fileID: 0}
+  patrolWaypointsAmount: 3
+  patrollRange: {x: 5, y: 5}
+  doDebugDraw: 0
   playerTransform: {fileID: 0}
-  enemyData: {fileID: 11400000, guid: d94858a7519229c4081854657222388b, type: 2}
   equipmentPresenter: {fileID: 3999685659698785888}
+  enemyData: {fileID: 11400000, guid: d94858a7519229c4081854657222388b, type: 2}
   _renderer: {fileID: 0}
   _critParticles: {fileID: 7753470192643885475}
 --- !u!54 &6130107710180501916
@@ -5791,6 +5748,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 219f1dd38655350429229ca3d46b6180, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JJN.PlayerSystem.Inventory.EquipmentPresenter
+  inUseEquipment: {fileID: 0}
   weaponTransform: {fileID: 8578091522340782757}
   shieldTransform: {fileID: 0}
 --- !u!1 &5766972846073525379
@@ -6139,7 +6097,6 @@ GameObject:
   - component: {fileID: 6974587278059079336}
   - component: {fileID: 8146414419397714961}
   - component: {fileID: 584507291927437093}
-  - component: {fileID: 7016656577775991146}
   m_Layer: 0
   m_Name: Pupil
   m_TagString: Untagged
@@ -6219,27 +6176,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &7016656577775991146
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8792168876417351993}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8894899769048902037
 GameObject:
   m_ObjectHideFlags: 0

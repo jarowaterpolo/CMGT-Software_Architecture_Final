@@ -153,22 +153,21 @@ namespace JJN.Enemy
         }
         void OnSkillUsed(SkillEventData skillEventData)
         {
-            if (skillEventData.casterTransform.CompareTag("Player"))
+            if (!skillEventData.casterTransform.CompareTag("Player")) return;
+
+            if (skillEventData.usedSkill is DamageSkill damageSkill)
             {
-                switch (skillEventData.usedSkill)
+                bool isDirectTarget = skillEventData.target == gameObject;
+                bool isInSphereImpact = skillEventData.target == null && Vector3.Distance(transform.position, skillEventData.casterTransform.position) < damageSkill.range;
+
+                if (isDirectTarget || isInSphereImpact)
                 {
-                    case DamageSkill damageSkill:
-                        if (Vector3.Distance(transform.position, skillEventData.casterTransform.position) < damageSkill.range)
-                        {
-                            CurrentHP -= damageSkill.damage;
+                    CurrentHP -= damageSkill.damage;
+                    blackboard.hp = _currentEnemyHP;
 
-                            blackboard.hp = _currentEnemyHP;
-
-                            _materialPropertyBlock.SetColor("_BaseColor", new Color(.5f, 0f, 0f, 1f));
-                            _renderer.SetPropertyBlock(_materialPropertyBlock);
-                            StartCoroutine(ResetColor());
-                        }
-                        break;
+                    _materialPropertyBlock.SetColor("_BaseColor", new Color(.5f, 0f, 0f, 1f));
+                    _renderer.SetPropertyBlock(_materialPropertyBlock);
+                    StartCoroutine(ResetColor());
                 }
             }
         }

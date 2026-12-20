@@ -12,8 +12,6 @@ namespace JJN.Skills
         private Transform skillsParent;
         [SerializeField]
         private SkillPresenter skillPresenterPrefab;
-        [SerializeField]
-        private float effectDuration = 1.5f;
 
         [SerializeField]
         private ActiveSkill[] activeSkills;
@@ -28,14 +26,14 @@ namespace JJN.Skills
 
         void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Alpha1) && activeSkills[0] != null && activeSkills[0].unlocked)
+            if (Input.GetKeyDown(KeyCode.Alpha1) && activeSkills[0] != null)
             {
-                StartCoroutine(UseSkill(activeSkills[0]));
+                TriggerSkill(activeSkills[0]);
             }
 
             if (Input.GetKeyDown(KeyCode.Alpha2) && activeSkills[1] != null && activeSkills[1].unlocked)
             {
-                StartCoroutine(UseSkill(activeSkills[1]));
+                TriggerSkill(activeSkills[1]);
             }
 
 #if UNITY_EDITOR
@@ -46,23 +44,17 @@ namespace JJN.Skills
 #endif
         }
 
-        IEnumerator UseSkill(ActiveSkill skill)
+        private void TriggerSkill(ActiveSkill skill)
         {
+            if (skill == null || !skill.unlocked) return;
+            if (!_devDoSkipCooldown && skill.skillOnCooldown) return;
+
+            skill.DoVisualEffect();
+            skill.UseSkill();
+
             if (!_devDoSkipCooldown)
             {
-                if (!skill.skillOnCooldown)
-                {
-                    skill.DoVisualEffect();
-                    yield return new WaitForSeconds(effectDuration);
-                    skill.UseSkill();
-                    StartCoroutine(skill.Cooldown());
-                }
-            }
-            else
-            {
-                skill.DoVisualEffect();
-                yield return new WaitForSeconds(effectDuration);
-                skill.UseSkill();
+                StartCoroutine(skill.Cooldown());
             }
         }
 
